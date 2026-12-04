@@ -1,0 +1,883 @@
+<title>Rahul Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:title" content="Rahul Prajapati, DevOps and SRE">
+<meta property="og:description" content="Terraform, AKS, OCI, FluxCD GitOps and observability.">
+<meta name="description" content="Rahul Prajapati: DevOps and Site Reliability Engineer working on Azure, OCI, Terraform, Kubernetes and GitOps.">
+<link rel="preload" href="lib/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(lib/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:400;src:url(lib/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:500;src:url(lib/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:600;src:url(lib/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(lib/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:600;src:url(lib/fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2')}</style>
+<style>
+/* VOICE occasion: a personal showreel for a platform engineer, loud but exact
+   IDEA a live control plane: smoke-like traffic flowing under glass, and every section is a system you can watch run
+   PICTURE a calm alien world (three.js): floating mountains over a sea of clouds, waterfalls, a glowing forest, a ringed planet; each scroll section drifts the camera to a new scene; UI is crisp liquid glass
+   COLOUR near-black ground, bone white ink, bioluminescent blue #66c7ff, steel grey for structure
+   TYPE Archivo variable (width + weight axes) for kinetic display, Inter for text, JetBrains Mono for system labels
+   LAYOUT laptop: name fills the width, scroll scenes pin full-screen; phone: same order stacked, pins off, reel becomes a list */
+:root{color-scheme:dark;--bg:#030713;--ink:#eaf3ff;--mute:#9fb0c8;--dim:#6d726e;--red:#66c7ff;--line:rgba(200,225,255,.14);--glass:rgba(6,12,30,.55);--pad:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+::selection{background:var(--red);color:#03162a}
+#fluid{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:0;transition:opacity 1.4s ease}#world.on{opacity:1}
+#veil{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;background:radial-gradient(130% 100% at 35% 50%,rgba(10,13,18,.9),rgba(10,13,18,.55))}
+.hero>*{position:relative;z-index:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,7,19,.55),rgba(3,7,19,0) 55%),linear-gradient(0deg,rgba(3,7,19,.6),rgba(3,7,19,0) 40%)}
+/* floating island story */
+.story{position:relative;height:100vh;height:100svh;min-height:620px;z-index:2}
+.stage{position:relative;height:100%;overflow:hidden;background:#dfe3e0;color:#0b1a2e;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.cam{position:absolute;inset:-9% -3% -3%;will-change:transform}
+.cam video,.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mist{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(40% 30% at 20% 80%,rgba(255,255,255,.55),transparent 70%),radial-gradient(35% 25% at 85% 30%,rgba(255,255,255,.4),transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-2%,0)}}
+.camF{pointer-events:none}
+.hcopy{position:absolute;left:0;right:0;top:13vh;text-align:center}
+.hcopy .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;color:#2b4157;margin-bottom:12px}
+.hcopy .meta b{color:#0b1a2e}
+.hname{text-shadow:0 0 40px rgba(236,241,242,.9),0 0 12px rgba(236,241,242,.7);font-weight:800;font-size:clamp(44px,8vw,150px);line-height:.92;letter-spacing:-.035em;color:#0b1a2e;margin:0}
+.hname .ln{display:block;padding-bottom:.06em;white-space:nowrap}
+.hname.disp{font-weight:900;font-variation-settings:"wdth" 108;letter-spacing:-.03em;text-shadow:none;filter:drop-shadow(0 8px 26px rgba(8,28,58,.32))}
+.hname .ln>span{display:inline-block;color:transparent;--bx:30%;--by:40%;background:linear-gradient(rgba(6,26,56,.6),rgba(10,60,110,.42)),url(media/still.jpg) var(--bx) var(--by)/max(900px,62vw) auto;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1.5px rgba(255,255,255,.88);padding:0 .04em}
+@media(max-width:820px){.hname .ln>span{-webkit-text-stroke-width:1.2px;background:linear-gradient(rgba(6,26,56,.78),rgba(10,50,100,.66)),url(media/still.jpg) var(--bx) var(--by)/640px auto;-webkit-background-clip:text;background-clip:text}.hname.disp{filter:drop-shadow(0 0 18px rgba(240,244,246,.9))}}
+.rock{position:absolute;pointer-events:none;will-change:transform}.rock img{width:100%;display:block}
+.rock .bob{animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-1.2%) rotate(-1.2deg)}to{transform:translateY(1.6%) rotate(1.4deg)}}
+.rk1{left:2.5%;top:15%;width:6.5vw}.rk3{left:83%;top:62%;width:11vw}.rk3 .bob{animation-duration:8.5s;animation-delay:-3s}
+.hfoot{position:absolute;left:0;right:0;bottom:13vh;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hside{max-width:34ch;margin:0 0 18px;font-size:clamp(15px,1.15vw,18px);color:#1d3247;padding-left:14px;border-left:2px solid #2d8fd6}
+.hside b{color:#0b1a2e;font-weight:600}
+.hfoot .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hfoot .cue{color:#2b4157}.hfoot .cue i{background:linear-gradient(#0b1a2e,transparent)}
+.stage .btn:not(.pri){color:#0b1a2e;background:rgba(255,255,255,.4)}
+.beat{position:absolute;left:0;right:0;top:15vh;opacity:0}
+.beat .chip{display:inline-block;background:#0b1a2e;color:#eaf3ff;padding:5px 10px;border-radius:4px;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.beat h2{font-size:clamp(34px,4.4vw,72px);max-width:13ch;margin:16px 0 14px;color:#0b1a2e}
+.beat p{max-width:40ch;margin:0;color:#1d3247;font-size:clamp(15px,1.2vw,19px)}
+.dusk{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,#0b2148,#030713 75%)}
+body.day nav{color:#0b1a2e}body.day nav .links,body.day .logo,body.day .pz{background:rgba(255,255,255,.42)}
+.beat::before{content:"";position:absolute;left:0;top:-14vh;width:min(760px,70vw);height:70vh;z-index:-1;pointer-events:none;background:radial-gradient(60% 55% at 30% 42%,rgba(232,238,240,.86),rgba(232,238,240,.5) 55%,transparent 75%)}
+@media(max-width:820px){.hname .ln{white-space:normal}.hcopy{top:10vh}.rk1{width:13vw}.rk3{width:20vw;top:66%}.camF{display:none}
+ .hname{text-shadow:0 0 30px rgba(240,244,244,.95),0 0 8px rgba(240,244,244,.85)}
+ .hfoot>div:first-child{background:rgba(240,244,244,.74);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:16px;border-radius:18px}
+ .beat::before{width:100vw}}
+/* liquid glass: blur + saturation, inner light, gradient hairline rim */
+.panel,.cred,.tile,.flist li,.num,nav .links,.logo,.btn:not(.pri),.pz,.job{position:relative;background:linear-gradient(140deg,rgba(150,205,255,.11),rgba(40,80,160,.07) 38%,rgba(6,14,34,.32));-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:0!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.16),inset 0 -1px 1px rgba(160,210,255,.05),0 24px 60px -24px rgba(0,0,0,.7)}
+.panel::after,.cred::after,.tile::after,.flist li::after,.num::after,nav .links::after,.logo::after,.btn:not(.pri)::after,.pz::after,.job::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:2;
+ background:linear-gradient(160deg,rgba(215,240,255,.6),rgba(215,240,255,.14) 22%,rgba(215,240,255,0) 44%,rgba(215,240,255,0) 62%,rgba(102,199,255,.2) 84%,rgba(102,199,255,.55));
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.panel::before,.num::before,.job::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:radial-gradient(520px circle at var(--x,-300px) var(--y,-300px),rgba(140,210,255,.16),transparent 55%)}
+.panel>*,.num>*,.job>*:not(.pin){position:relative;z-index:1}
+.r1 .side,.mside,.hero .meta{text-shadow:0 1px 14px rgba(3,7,19,.95)}
+main,footer{position:relative;z-index:1}
+.pad{padding-left:max(var(--pad),env(safe-area-inset-left,0px));padding-right:max(var(--pad),env(safe-area-inset-right,0px))}
+.mono{font:500 12.5px/1.4 "JetBrains Mono",monospace;letter-spacing:.02em}
+.disp{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:800;font-variation-settings:"wdth" 100;letter-spacing:-.025em;line-height:.95;margin:0}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:#030713;display:flex;align-items:flex-end;justify-content:space-between;padding:0 var(--pad) 6vh;animation:lfail .01s 5s forwards}
+#loader .n{font:800 clamp(80px,18vw,260px)/.8 Archivo,sans-serif;font-variation-settings:"wdth" 70;font-variant-numeric:tabular-nums}
+#loader .t{color:var(--mute);margin-bottom:2vh}
+#loader .bar{position:absolute;left:0;top:0;height:3px;background:var(--red);width:0}
+@keyframes lfail{to{visibility:hidden}}
+
+/* cursor */
+#bar{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:60}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}.mask>span{display:block}
+
+
+/* nav */
+nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;gap:20px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:16px;color:var(--ink)}
+.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 17px Archivo,sans-serif;font-variation-settings:"wdth" 120;letter-spacing:-.02em}
+nav .links{margin-left:auto;display:flex;gap:22px;font-size:14px;padding:12px 22px;border-radius:999px}
+nav .links a{position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+.pz{min-height:44px;padding:0 18px;border-radius:999px;background:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.pz i{width:8px;height:10px;border-inline:3px solid currentColor}.pz[aria-pressed=true] i{width:0;height:0;border:0;border-left:9px solid currentColor;border-block:5px solid transparent}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+.skip{position:fixed;left:16px;top:-60px;z-index:110;background:#fff;color:#000;padding:10px 14px;border-radius:8px;font-weight:600}.skip:focus{top:12px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto auto;padding-top:calc(96px + env(safe-area-inset-top,0px));padding-bottom:4vh;position:relative}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);align-self:end;margin-bottom:2.2vh}
+.hero .meta b{color:var(--ink);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ee07f;box-shadow:0 0 12px #3ee07f;margin-right:8px;vertical-align:1px}
+.name .row{display:flex;white-space:nowrap;overflow:hidden;padding-bottom:.02em}
+.name .row+.row{justify-content:flex-start}
+.name .ch{display:inline-block;will-change:transform,font-variation-settings}
+.r1{display:flex;align-items:flex-end;justify-content:space-between;gap:4vw}
+.r1 .side{max-width:30ch;font:400 clamp(15px,1.25vw,19px)/1.45 Inter,sans-serif;letter-spacing:0;color:var(--mute);padding-bottom:1.4vw;white-space:normal}
+.r1 .side b{color:var(--ink);font-weight:600}
+.mside{display:none}
+.hero .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:3.4vh;border-top:1px solid var(--line);padding-top:16px}
+.hero .foot .acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);font-weight:600;isolation:isolate;cursor:pointer;background:none}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:inherit;transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.btn:hover{color:var(--bg)}.btn:hover::before{transform:none}
+.btn.pri{background:var(--red);border-color:var(--red);color:#03162a}.btn.pri::before{background:#fff}.btn.pri:hover{color:#000}
+.cue{display:flex;align-items:center;gap:12px;color:var(--mute)}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:cue 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* manifesto */
+.mani{min-height:100svh;display:flex;align-items:center;padding-block:14vh}
+.mani p{font:600 clamp(22px,2.5vw,40px)/1.2 Archivo,sans-serif;font-variation-settings:"wdth" 92;letter-spacing:-.025em;margin:0;max-width:30ch}
+.mani .w{opacity:.32;transition:color .4s}
+.mani .w.k{color:var(--red)}
+.mani .lbl{display:block;margin-bottom:28px;color:var(--mute)}
+
+/* pipeline scene */
+.flow{height:100svh;min-height:620px;position:relative;display:grid;grid-template-rows:auto 1fr auto;padding-top:calc(88px + env(safe-area-inset-top,0px));padding-bottom:5vh;background:linear-gradient(transparent,rgba(3,7,19,.35) 30%,rgba(3,7,19,.35) 70%,transparent)}
+.flow .top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.stagebox{position:relative;height:1.18em;font-size:clamp(36px,4.8vw,76px);clip-path:inset(0 -100vw 0 -20px)}
+.stagebox .disp{display:block;font-size:1em;line-height:1.12;padding-right:.08em;color:var(--red);white-space:nowrap}
+.flow .note{max-width:44ch;font-size:clamp(15px,1.15vw,18px);color:var(--ink);min-height:4.8em}
+.flow .note small{display:block;color:var(--mute);margin-bottom:8px}
+.prog{height:2px;background:var(--line);position:relative;margin-top:14px}.prog i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
+#pipe{position:relative;min-height:260px}
+#pipe svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pipe text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink)}
+#pipe .sub{fill:var(--mute);font-size:12px}
+.stn .box{fill:#071026;stroke:var(--ink);stroke-width:1.5;transition:fill .4s,stroke .4s}
+.stn .core{transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.stn .ic{stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.stn .icf{fill:var(--ink)}
+.stn.hit .box{fill:var(--red);stroke:var(--red)}.stn.hit .core{transform:scale(1.12)}
+.stn.hit .ic{stroke:#03162a}.stn.hit .icf{fill:#03162a}
+.flist{display:none}
+
+/* work reel */
+.work{position:relative;padding-top:calc(84px + env(safe-area-inset-top,0px));min-height:100svh}
+.work .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:3vh}
+.work h2{font-size:clamp(34px,4vw,64px)}
+.work .head p{max-width:34ch;color:var(--mute);margin:0}
+.reelwrap{overflow:hidden}
+.reel{display:flex;gap:9vw;width:max-content;padding-bottom:2vh}
+.chap{position:relative;width:min(84vw,1160px);height:min(calc(100svh - 84px - clamp(34px,4vw,64px) - 3vh - 8vh - 70px),600px);min-height:400px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:4vw}
+.chap .no{position:absolute;left:-.5vw;top:50%;transform:translateY(-58%);font:800 clamp(150px,19vw,300px)/.8 Archivo,sans-serif;font-variation-settings:"wdth" 80;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.2px rgba(140,205,255,.34);pointer-events:none;z-index:0}
+.chap .txt{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;padding-left:clamp(18px,2vw,30px);border-left:1px solid rgba(102,199,255,.4);text-shadow:0 2px 18px rgba(3,7,19,.8)}
+.chap .k{color:var(--mute)}.chap .k i{color:var(--red);font-style:normal}
+.chap h3{font:800 clamp(28px,3.1vw,50px)/1.02 Archivo,sans-serif;font-variation-settings:"wdth" 86;letter-spacing:-.03em;margin:2px 0 0;max-width:16ch}
+.chap .st{color:var(--red)}
+.chap ul{margin:8px 0 0;padding:0;list-style:none;color:#d6e2f1;font-size:15.5px;display:grid;gap:10px;max-width:52ch}
+.chap li{position:relative;padding-left:22px}.chap li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--red)}
+.chap .lnk{margin-top:6px;font-weight:600;border-bottom:1px solid var(--red);align-self:flex-start}
+.chap .vis{position:relative;z-index:1;height:100%;max-height:520px}
+.chap .vis svg{position:absolute;inset:6% 4%;width:92%;height:88%;filter:drop-shadow(0 0 14px rgba(102,199,255,.35))}
+.chap .halo{position:absolute;left:8%;right:8%;bottom:2%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(102,199,255,.22),rgba(102,199,255,.06) 60%,transparent);filter:blur(6px)}
+.chap .orbit{position:absolute;left:50%;top:50%;width:min(92%,520px);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(72deg);border-radius:50%;border:1px dashed rgba(140,205,255,.28);animation:orb 40s linear infinite}
+@keyframes orb{to{transform:translate(-50%,-50%) rotateX(72deg) rotateZ(360deg)}}
+.route{position:relative;height:56px;margin:0 0 3vh}
+.route .wpi{position:relative;height:100%;margin:0 4vw}
+.route .rail{position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(140,205,255,.22)}
+.route .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(102,199,255,.3),var(--red));box-shadow:0 0 10px var(--red)}
+.route .wp{position:absolute;top:0;transform:translateX(-50%);background:none;border:0;padding:4px 6px;color:var(--mute);font:500 11px "JetBrains Mono",monospace;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;white-space:nowrap;transition:color .4s}
+.route .wp b{width:9px;height:9px;border-radius:50%;background:#0b1d38;border:1px solid rgba(140,205,255,.6);transition:all .4s}
+.route .wp.on{color:var(--ink)}.route .wp.on b{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(102,199,255,.15),0 0 14px var(--red)}
+.route .wp.past b{background:rgba(102,199,255,.6)}
+.panel{width:min(80vw,1040px);height:min(calc(100svh - 84px - clamp(34px,4vw,64px) - 3vh - 8vh),640px);min-height:420px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:24px;overflow:hidden}
+.panel .txt{padding:clamp(22px,2.6vw,40px);display:flex;flex-direction:column;gap:14px}
+.panel .k{display:flex;justify-content:space-between;color:var(--mute)}
+.panel h3{font:800 clamp(21px,1.9vw,30px)/1.08 Archivo,sans-serif;font-variation-settings:"wdth" 88;letter-spacing:-.025em;margin:6px 0 0}
+.panel .st{color:var(--red)}
+.panel ul{margin:10px 0 0;padding-left:18px;color:#cdd9ea;font-size:15px;display:grid;gap:8px}
+.panel .lnk{margin-top:auto;font-weight:600;border-bottom:1px solid var(--red);align-self:flex-start}
+.panel .vis{position:relative;border-left:1px solid var(--line);background:radial-gradient(120% 90% at 60% 40%,rgba(102,199,255,.12),transparent 60%),rgba(3,9,24,.5)}
+.panel .vis svg{position:absolute;inset:0;width:100%;height:100%}
+.vis .s{stroke:#eaf3ff;stroke-opacity:.55;fill:none;stroke-width:1.2}
+.vis .r{stroke:var(--red);fill:none;stroke-width:2}
+.vis .f{fill:#eaf3ff}.vis .fr{fill:var(--red)}
+.vis text{font:500 11px "JetBrains Mono",monospace;fill:#a4a8a2}
+.dash{stroke-dasharray:6 7;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.pulse{animation:pul 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pul{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+.draw{stroke-dasharray:900;stroke-dashoffset:900;animation:drw 3.2s linear infinite}
+@keyframes drw{to{stroke-dashoffset:0}}
+.blink{animation:blk 3.6s steps(1) infinite}
+@keyframes blk{0%,88%{fill:#66c7ff}90%,96%{fill:#f2a46f}}
+.slab{animation:slab 4s cubic-bezier(.6,0,.2,1) infinite;transform-box:fill-box}
+@keyframes slab{0%{transform:translateY(-40px);opacity:0}18%,82%{transform:none;opacity:1}100%{opacity:0}}
+.also{margin-top:0;color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px;padding-bottom:12vh}
+.also a{color:var(--ink);border-bottom:1px solid var(--line)}.also a:hover{border-color:var(--red)}
+
+/* numbers */
+.nums{padding-block:14vh;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.num{border-radius:22px;padding:26px 24px 24px;overflow:hidden}
+.num b{display:block;font:800 clamp(44px,5.2vw,90px)/.95 Archivo,sans-serif;font-variation-settings:"wdth" 75;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num span{display:block;margin-top:14px;color:var(--mute);max-width:20ch}
+.num:first-child b{color:var(--red)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6vw;padding-block:12vh}
+.exp h2,.tools h2,.mani p{text-shadow:0 2px 30px rgba(3,7,19,.8)}
+.exp h2,.tools h2{font-size:clamp(34px,4vw,64px);margin-bottom:5vh}
+.tl{position:relative;padding-left:34px}
+.tl .ln{position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl .ln i{position:absolute;inset:0;background:var(--red);transform-origin:top;transform:scaleY(0)}
+.job{padding:22px 24px;border-radius:20px;margin-bottom:18px}
+.job .pin{position:absolute;left:-34px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.job .when{color:var(--mute)}
+.job h3{font:700 clamp(19px,1.5vw,24px)/1.2 Archivo,sans-serif;font-variation-settings:"wdth" 92;margin:8px 0}
+.job p{margin:0;color:#c3d0e2;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.creds{display:grid;gap:12px}
+.cred{border-radius:18px;padding:20px 22px;overflow:hidden}
+.cred::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,-100px) var(--y,-100px),rgba(102,199,255,.22),transparent 60%);pointer-events:none}
+.cred b{display:block;font:700 22px/1.1 Archivo,sans-serif;font-variation-settings:"wdth" 92}
+.cred span{color:var(--mute);font-size:14px}
+
+/* tools */
+.tools{padding-block:12vh 6vh;overflow:hidden}
+.belt{display:flex;flex-direction:column;gap:18px;margin-inline:calc(-1*max(var(--pad),env(safe-area-inset-left,0px)))}
+.lane{display:flex;gap:18px;width:max-content;will-change:transform}
+.tile{display:inline-flex;align-items:center;gap:14px;padding:13px 22px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font:700 clamp(15px,1.3vw,21px) Archivo,sans-serif;font-variation-settings:"wdth" 90;white-space:nowrap;transition:background .3s,border-color .3s}
+.tile:hover{background:#fff;color:#000;border-color:#fff}
+.tile svg{width:1.1em;height:1.1em;flex:none}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw;margin-top:8vh}
+.groups h3{font:600 13px "JetBrains Mono",monospace;color:var(--red);margin:0 0 10px;letter-spacing:.02em}
+.groups p{margin:0;color:#cdd9ea}
+
+/* contact */
+.contact{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:14vh}
+.cta{font-size:clamp(40px,6.2vw,100px);line-height:1;max-width:13ch;margin-top:18px}.cta .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.cta .wd>span{display:inline-block}
+.contact .lead{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;margin-top:4vh}
+.contact .lead p{max-width:36ch;font-size:clamp(16px,1.2vw,19px);color:#cdd9ea;margin:0}
+.contact .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));color:var(--mute);border-top:1px solid var(--line);font-size:13px}
+
+@media(max-width:899px){
+ .r1 .side{display:none}.mside{display:block!important;margin:18px 0 0;color:var(--mute);font-size:16px}.mside b{color:var(--ink);font-weight:600}
+ .name .row+.row{justify-content:flex-start}
+ nav .links{display:none}.pz{margin-left:auto}
+ .flow{height:auto;min-height:0;background:none}#pipe,.stagebox,.prog{display:none}
+ .flist{display:grid;gap:12px;margin-top:28px;padding:0;list-style:none}
+ .flist li{border-radius:18px;padding:16px 18px}
+ .flist b{display:block;color:var(--red);font:700 22px Archivo,sans-serif;font-variation-settings:"wdth" 90}
+ .flist span{color:#cdd9ea;font-size:15px}
+ .flow .note{display:none}
+ .reel{flex-direction:column;width:auto}
+ .chap{width:auto;height:auto;min-height:0;grid-template-columns:minmax(0,1fr);gap:18px}.reel{gap:9vh}
+ .chap .vis{order:-1;height:220px}.chap .no{font-size:120px;top:0;transform:none;left:-6px}.route{display:none}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8vh}
+ .exp{grid-template-columns:minmax(0,1fr)}
+ .groups{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:900px) and (max-height:820px){.work{padding-top:72px}.work .head{margin-bottom:2vh}.chap{height:calc(100svh - 72px - clamp(34px,4vw,64px) - 2vh - 5vh - 64px)}.chap .txt{gap:9px}.chap ul{font-size:14px;gap:6px;line-height:1.45}.reel{padding-bottom:3vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mani .w{opacity:1}#loader{display:none}}
+</style>
+
+<a class="skip" href="#work">Skip to work</a>
+<div id="loader" aria-hidden="true"><div class="bar"></div><div class="n" id="ln">000</div><div class="t mono">booting control plane · rahul prajapati</div></div>
+<canvas id="fluid" aria-hidden="true"></canvas><canvas id="world" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+<div id="bar" aria-hidden="true"></div>
+
+<nav class="pad">
+  <a class="logo" href="#top">RP</a>
+  <div class="links"><a href="#flow">Platform</a><a href="#work">Work</a><a href="#exp">Experience</a><a href="#contact">Contact</a></div>
+  <button class="pz" id="pause" aria-pressed="false" type="button"><i></i><span>Pause motion</span></button>
+</nav>
+
+<main>
+<section class="story" id="top">
+ <div class="stage">
+  <div class="cam" id="cam"><img class="plate" src="media/still.jpg" alt="A moss-covered rock island floating in a misty sky"><div class="mist"></div></div>
+  <div class="hcopy pad">
+   <div class="meta mono"><span><span class="dot"></span><b>Online</b> · running production on Azure and OCI</span><span>DevOps / Site Reliability Engineer</span><span id="clock">Gurugram</span></div>
+   <h1 class="hname disp"><span class="ln"><span>Rahul Prajapati</span></span></h1>
+  </div>
+    <div class="rock rk1" aria-hidden="true"><div class="bob"><img src="media/rock1.webp" alt=""></div></div>
+  <div class="rock rk3" aria-hidden="true"><div class="bob"><img src="media/rock3.webp" alt=""></div></div>
+  <div class="hfoot pad">
+   <div><p class="hside">I keep cloud platforms <b>boring in production</b>: Terraform, Kubernetes, GitOps and observability at <b>Cubastion Consulting</b>.</p>
+   <div class="acts"><a class="btn pri mag" href="#work">See the work ↓</a><a class="btn mag" href="https://www.linkedin.com/in/rahul-prajapati-497878233">LinkedIn ↗</a></div></div>
+   <div class="cue mono"><i></i>scroll</div>
+  </div>
+   </div>
+</section>
+
+<section class="mani pad" aria-label="About">
+  <div><span class="lbl mono">// about</span>
+  <p id="mani">I build platforms that are boring in production. Private by default. Declared in *Terraform. Reconciled from *Git. Watched against *SLOs. And when a dashboard says green while real traffic drops, I go check from inside the *pod.</p></div>
+</section>
+
+<section class="flow pad" id="flow">
+  <div class="top">
+    <div><span class="mono" style="color:var(--mute)">// git push → production</span><div class="stagebox" id="stagebox"><span class="disp">pipeline</span></div></div>
+    <div class="note" id="note"><small class="mono">scroll to move a change through the platform</small>Five stages, all running in production today.</div>
+  </div>
+  <div id="pipe"></div>
+  <div><div class="prog"><i id="progi"></i></div></div>
+  <ul class="flist" id="flist"></ul>
+</section>
+
+<section class="work" id="work">
+  <div class="head pad"><h2 class="disp">Selected work</h2><p>Seven systems I designed, built or run. One stop at a time.</p></div>
+  <div class="reelwrap pad"><div class="reel" id="reel"></div></div>
+  <div class="route pad" id="route" aria-label="Projects"></div>
+  <div class="also pad"><span>Also on GitHub:</span><a href="https://github.com/webVortexx/terraform-aws-project">terraform-aws-project</a><a href="https://github.com/webVortexx/flux-poc">flux-poc</a><a href="https://github.com/webVortexx/azurepractice">azurepractice</a></div>
+</section>
+
+<section class="nums pad" aria-label="Numbers">
+  <div class="num"><b data-n="30" data-s="+">30+</b><span>Kubernetes namespaces run with GitOps</span></div>
+  <div class="num"><b data-n="50" data-s="+">50+</b><span>production servers under availability monitoring</span></div>
+  <div class="num"><b data-n="4">4</b><span>OCI environments from one Terraform codebase</span></div>
+  <div class="num"><b data-n="4">4</b><span>cloud certifications across OCI, Azure and AWS</span></div>
+</section>
+
+<section class="exp pad" id="exp">
+  <div>
+    <h2 class="disp">Experience</h2>
+    <div class="tl"><div class="ln"><i id="tli"></i></div>
+      <div class="job"><span class="pin" aria-hidden="true"></span><span class="when mono">Jan 2025 – present · Gurugram</span><h3>DevOps / Site Reliability Engineer, Cubastion Consulting</h3><p>Oracle Siebel CRM on Azure/AKS for multi-tenant delivery, and a greenfield OCI/OKE platform. Terraform, GitOps, networking, ingress, monitoring and incident response within SLA.</p></div>
+      <div class="job"><span class="pin" aria-hidden="true"></span><span class="when mono">2020 – 2024</span><h3>B.Tech, Computer Science, IIT (ISM) Dhanbad</h3><p>Competitive programming on the side.</p>
+        <div class="chips"><span>CodeChef 4★ (1832)</span><span>Codeforces Specialist</span><span>LeetCode Knight</span><span>KIMO's Edge 2023, 1st place</span></div></div>
+    </div>
+  </div>
+  <div>
+    <h2 class="disp" style="color:transparent;-webkit-text-stroke:1.5px var(--ink)">Certified</h2>
+    <div class="creds">
+      <div class="cred"><b>OCI Architect Associate</b><span>Oracle Cloud Infrastructure</span></div>
+      <div class="cred"><b>Azure Administrator Associate</b><span>Microsoft AZ-104</span></div>
+      <div class="cred"><b>AWS Cloud Practitioner</b><span>Amazon Web Services</span></div>
+      <div class="cred"><b>OCI Foundations Associate</b><span>Oracle Cloud Infrastructure</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="tools pad" id="tools">
+  <h2 class="disp">Toolbelt</h2>
+  <div class="belt"><div class="lane" id="lane1"></div><div class="lane" id="lane2"></div></div>
+  <div class="groups" id="groups"></div>
+</section>
+
+<section class="contact pad" id="contact">
+  <div>
+    <span class="mono" style="color:var(--mute)">// contact</span>
+    <h2 class="disp cta" id="cta">Let's build something that stays up.</h2>
+    <div class="lead"><p>Open to conversations about platform, SRE and cloud infrastructure work.</p>
+      <div class="acts"><a class="btn pri mag" href="https://www.linkedin.com/in/rahul-prajapati-497878233">Message me on LinkedIn ↗</a><a class="btn mag" href="https://github.com/webVortexx">GitHub ↗</a></div></div>
+  </div>
+</section>
+</main>
+<footer class="pad mono"><span>© 2026 Rahul Prajapati</span><span id="clock2">Gurugram</span><span>3D: three.js (MIT) · Brand icons: Simple Icons (CC0)</span></footer>
+
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script>
+{
+document.documentElement.lang='en';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+let paused=false,vel=0,dimT=1;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const BRAND=[["Terraform", "#844FBA", "M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"], ["Kubernetes", "#326CE5", "M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"], ["FluxCD", "#5468FF", "M11.402 23.747c.154.075.306.154.454.238.181.038.37.004.525-.097l.386-.251c-1.242-.831-2.622-1.251-3.998-1.602l2.633 1.712Zm-7.495-5.783a8.088 8.088 0 0 1-.222-.236.696.696 0 0 0 .112 1.075l2.304 1.498c1.019.422 2.085.686 3.134.944 1.636.403 3.2.79 4.554 1.728l.697-.453c-1.541-1.158-3.327-1.602-5.065-2.03-2.039-.503-3.965-.977-5.514-2.526Zm1.414-1.322-.665.432c.023.024.044.049.068.073 1.702 1.702 3.825 2.225 5.877 2.731 1.778.438 3.469.856 4.9 1.982l.682-.444c-1.612-1.357-3.532-1.834-5.395-2.293-2.019-.497-3.926-.969-5.467-2.481Zm7.502 2.084c1.596.412 3.096.904 4.367 2.036l.67-.436c-1.484-1.396-3.266-1.953-5.037-2.403v.803Zm.698-2.337a64.695 64.695 0 0 1-.698-.174v.802l.512.127c2.039.503 3.965.978 5.514 2.526l.007.009.663-.431c-.041-.042-.079-.086-.121-.128-1.702-1.701-3.824-2.225-5.877-2.731Zm-.698-1.928v.816c.624.19 1.255.347 1.879.501 2.039.502 3.965.977 5.513 2.526.077.077.153.157.226.239a.704.704 0 0 0-.238-.911l-3.064-1.992c-.744-.245-1.502-.433-2.251-.618a31.436 31.436 0 0 1-2.065-.561Zm-1.646 3.049c-1.526-.4-2.96-.888-4.185-1.955l-.674.439c1.439 1.326 3.151 1.88 4.859 2.319v-.803Zm0-1.772a8.543 8.543 0 0 1-2.492-1.283l-.686.446c.975.804 2.061 1.293 3.178 1.655v-.818Zm0-1.946a7.59 7.59 0 0 1-.776-.453l-.701.456c.462.337.957.627 1.477.865v-.868Zm3.533.269-1.887-1.226v.581c.614.257 1.244.473 1.887.645Zm5.493-8.863L12.381.112a.705.705 0 0 0-.762 0L3.797 5.198a.698.698 0 0 0 0 1.171l7.38 4.797V7.678a.414.414 0 0 0-.412-.412h-.543a.413.413 0 0 1-.356-.617l1.777-3.079a.412.412 0 0 1 .714 0l1.777 3.079a.413.413 0 0 1-.356.617h-.543a.414.414 0 0 0-.412.412v3.488l7.38-4.797a.7.7 0 0 0 0-1.171Z"], ["Helm", "#0F1689", "M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z"], ["Prometheus", "#E6522C", "M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z"], ["Grafana", "#F46800", "M23.02 10.59a8.578 8.578 0 0 0-.862-3.034 8.911 8.911 0 0 0-1.789-2.445c.337-1.342-.413-2.505-.413-2.505-1.292-.08-2.113.4-2.416.62-.052-.02-.102-.044-.154-.064-.22-.089-.446-.172-.677-.247-.231-.073-.47-.14-.711-.197a9.867 9.867 0 0 0-.875-.161C14.557.753 12.94 0 12.94 0c-1.804 1.145-2.147 2.744-2.147 2.744l-.018.093c-.098.029-.2.057-.298.088-.138.042-.275.094-.413.143-.138.055-.275.107-.41.166a8.869 8.869 0 0 0-1.557.87l-.063-.029c-2.497-.955-4.716.195-4.716.195-.203 2.658.996 4.33 1.235 4.636a11.608 11.608 0 0 0-.607 2.635C1.636 12.677.953 15.014.953 15.014c1.926 2.214 4.171 2.351 4.171 2.351.003-.002.006-.002.006-.005.285.509.615.994.986 1.446.156.19.32.371.488.548-.704 2.009.099 3.68.099 3.68 2.144.08 3.553-.937 3.849-1.173a9.784 9.784 0 0 0 3.164.501h.08l.055-.003.107-.002.103-.005.003.002c1.01 1.44 2.788 1.646 2.788 1.646 1.264-1.332 1.337-2.653 1.337-2.94v-.058c0-.02-.003-.039-.003-.06.265-.187.52-.387.758-.6a7.875 7.875 0 0 0 1.415-1.7c1.43.083 2.437-.885 2.437-.885-.236-1.49-1.085-2.216-1.264-2.354l-.018-.013-.016-.013a.217.217 0 0 1-.031-.02c.008-.092.016-.18.02-.27.011-.162.016-.323.016-.48v-.253l-.005-.098-.008-.135a1.891 1.891 0 0 0-.01-.13c-.003-.042-.008-.083-.013-.125l-.016-.124-.018-.122a6.215 6.215 0 0 0-2.032-3.73 6.015 6.015 0 0 0-3.222-1.46 6.292 6.292 0 0 0-.85-.048l-.107.002h-.063l-.044.003-.104.008a4.777 4.777 0 0 0-3.335 1.695c-.332.4-.592.84-.768 1.297a4.594 4.594 0 0 0-.312 1.817l.003.091c.005.055.007.11.013.164a3.615 3.615 0 0 0 .698 1.82 3.53 3.53 0 0 0 1.827 1.282c.33.098.66.14.971.137.039 0 .078 0 .114-.002l.063-.003c.02 0 .041-.003.062-.003.034-.002.065-.007.099-.01.007 0 .018-.003.028-.003l.031-.005.06-.008a1.18 1.18 0 0 0 .112-.02c.036-.008.072-.013.109-.024a2.634 2.634 0 0 0 .914-.415c.028-.02.056-.041.085-.065a.248.248 0 0 0 .039-.35.244.244 0 0 0-.309-.06l-.078.042c-.09.044-.184.083-.283.116a2.476 2.476 0 0 1-.475.096c-.028.003-.054.006-.083.006l-.083.002c-.026 0-.054 0-.08-.002l-.102-.006h-.012l-.024.006c-.016-.003-.031-.003-.044-.006-.031-.002-.06-.007-.091-.01a2.59 2.59 0 0 1-.724-.213 2.557 2.557 0 0 1-.667-.438 2.52 2.52 0 0 1-.805-1.475 2.306 2.306 0 0 1-.029-.444l.006-.122v-.023l.002-.031c.003-.021.003-.04.005-.06a3.163 3.163 0 0 1 1.352-2.29 3.12 3.12 0 0 1 .937-.43 2.946 2.946 0 0 1 .776-.101h.06l.07.002.045.003h.026l.07.005a4.041 4.041 0 0 1 1.635.49 3.94 3.94 0 0 1 1.602 1.662 3.77 3.77 0 0 1 .397 1.414l.005.076.003.075c.002.026.002.05.002.075 0 .024.003.052 0 .07v.065l-.002.073-.008.174a6.195 6.195 0 0 1-.08.639 5.1 5.1 0 0 1-.267.927 5.31 5.31 0 0 1-.624 1.13 5.052 5.052 0 0 1-3.237 2.014 4.82 4.82 0 0 1-.649.066l-.039.003h-.287a6.607 6.607 0 0 1-1.716-.265 6.776 6.776 0 0 1-3.4-2.274 6.75 6.75 0 0 1-.746-1.15 6.616 6.616 0 0 1-.714-2.596l-.005-.083-.002-.02v-.056l-.003-.073v-.096l-.003-.104v-.07l.003-.163c.008-.22.026-.45.054-.678a8.707 8.707 0 0 1 .28-1.355c.128-.444.286-.872.473-1.277a7.04 7.04 0 0 1 1.456-2.1 5.925 5.925 0 0 1 .953-.763c.169-.111.343-.213.524-.306.089-.05.182-.091.273-.135.047-.02.093-.042.138-.062a7.177 7.177 0 0 1 .714-.267l.145-.045c.049-.015.098-.026.148-.041.098-.029.197-.052.296-.076.049-.013.1-.02.15-.033l.15-.032.151-.028.076-.013.075-.01.153-.024c.057-.01.114-.013.171-.023l.169-.021c.036-.003.073-.008.106-.01l.073-.008.036-.003.042-.002c.057-.003.114-.008.171-.01l.086-.006h.023l.037-.003.145-.007a7.999 7.999 0 0 1 1.708.125 7.917 7.917 0 0 1 2.048.68 8.253 8.253 0 0 1 1.672 1.09l.09.077.089.078c.06.052.114.107.171.159.057.052.112.106.166.16.052.055.107.107.159.164a8.671 8.671 0 0 1 1.41 1.978c.012.026.028.052.04.078l.04.078.075.156c.023.051.05.1.07.153l.065.15a8.848 8.848 0 0 1 .45 1.34.19.19 0 0 0 .201.142.186.186 0 0 0 .172-.184c.01-.246.002-.532-.024-.856z"], ["GitHub Actions", "#2088FF", "M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"], ["Traefik", "#24A1C1", "M12 1.19c1.088 0 2.056.768 2.056 1.714 0 .947-.921 1.715-2.056 1.715-.13 0-.3-.022-.509-.064a.685.685 0 0 0-.475.076l-7.37 4.195a.344.344 0 0 0 .001.597l7.99 4.49c.208.116.461.116.669 0l8.034-4.468a.343.343 0 0 0 .003-.598l-2.507-1.424a.683.683 0 0 0-.67-.003l-2.647 1.468a.234.234 0 0 0-.119.18l-.001.025c0 .946-.921 1.714-2.056 1.714s-2.056-.768-2.056-1.714c0-.947.921-1.715 2.056-1.715.042 0 .09.002.145.007l.087.008.096.013a.685.685 0 0 0 .425-.08l3.913-2.173c.3-.166.662-.171.965-.017l.04.023 5.465 3.104c.686.39.693 1.368.03 1.773l-.037.021-3.656 2.033a.343.343 0 0 0 .007.604l3.62 1.906c.72.378.736 1.402.03 1.804l-10.995 6.272a1.03 1.03 0 0 1-1.019 0L.526 16.43a1.03 1.03 0 0 1 .034-1.806l3.66-1.911a.343.343 0 0 0 .01-.603L.524 10.029a1.03 1.03 0 0 1-.041-1.77l.036-.021L9.618 3.06a.688.688 0 0 0 .308-.369l.011-.036c.32-.952 1.046-1.466 2.063-1.466Zm5.076 12.63-4.492 2.586-.041.022c-.306.158-.671.152-.973-.018l-4.478-2.527a.682.682 0 0 0-.65-.01L3.86 15.224a.343.343 0 0 0-.012.602l7.887 4.515c.21.12.467.121.677 0l7.956-4.547a.343.343 0 0 0-.01-.602l-2.623-1.384a.683.683 0 0 0-.659.012z"], ["Docker", "#6172FF", "M20.5 5A2.5 2.5 0 0 0 18 7.5 2.5 2.5 0 0 0 15.5 5H12v2a3 3 0 0 0 3 3h1.5v1.5H15A4.5 4.5 0 0 1 10.5 7V5H4a4 4 0 0 0-4 4v6a4 4 0 0 0 4 4h11a4 4 0 0 0 4-4v-5h2a3 3 0 0 0 3-3V5Z"], ["PostgreSQL", "#4169E1", "M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"]];
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255};
+
+// clock
+const tick=()=>{let t='';try{t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date())}catch(e){}$('#clock').textContent=`Gurugram · ${t} IST`;$('#clock2').textContent=`Local time ${t} IST`};tick();setInterval(tick,20000);
+
+// ---------- fluid shader ----------
+const fl=$('#fluid');let gl=null;
+try{gl=fl.getContext('webgl',{antialias:false,premultipliedAlpha:false})}catch(e){}
+const FS=`precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float v;uniform float dim;uniform float s;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;mat2 R=mat2(.8,.6,-.6,.8);for(int i=0;i<5;i++){s+=a*n(p);p=R*p*2.03;a*=.5;}return s;}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;vec2 mm=(m-.5*r)/r.y;float d=length(p-mm);
+ float sw=exp(-d*2.6);float a=sw*1.4;p=mm+mat2(cos(a),-sin(a),sin(a),cos(a))*(p-mm);
+ float tt=t*.05;p*=1.25+s*.25;p.y+=v*.002;
+ vec2 q=vec2(fbm(p+vec2(0.,tt)),fbm(p+vec2(5.2,1.3)-tt));
+ vec2 w=vec2(fbm(p+3.2*q+vec2(1.7,9.2)+tt*1.5),fbm(p+3.2*q+vec2(8.3,2.8)-tt*1.2));
+ float f=fbm(p+3.6*w);
+ float smoke=smoothstep(.42,.9,f);float vein=smoothstep(.62-s*.12,.98,f*length(w)*(1.25+s*.5));
+ vec3 col=vec3(.006,.014,.042);
+ col=mix(col,vec3(.14,.28,.62),smoke*.55);
+ col+=vec3(.22,.72,1.)*vein*1.15;
+ col+=vec3(.3,.66,1.)*sw*.14;
+ col*=dim;col*=1.-.55*pow(length(uv-.5)*1.2,2.);
+ col+=(h(gl_FragCoord.xy+fract(t))-.5)*.035;
+ gl_FragColor=vec4(col,1.);}`;
+let U={},mx=innerWidth*.6,my=innerHeight*.4,smx=mx,smy=my,t0=performance.now(),flVis=true;
+if(gl){const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s};
+ try{const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  for(const k of ['r','t','m','v','dim','s'])U[k]=gl.getUniformLocation(pr,k);}catch(e){console.warn(e);gl=null}}
+let SC=.5;const fsize=()=>{SC=innerWidth<900?.4:.55;fl.width=Math.round(innerWidth*SC);fl.height=Math.round(innerHeight*SC);if(gl)gl.viewport(0,0,fl.width,fl.height)};fsize();addEventListener('resize',fsize);
+let dimC=1,spd=0;
+const render=now=>{if(gl){smx+=(mx-smx)*.06;smy+=(my-smy)*.06;dimC+=(dimT-dimC)*.05;spd+=(Math.min(1,Math.abs(vel)/45)-spd)*.06;
+ gl.uniform2f(U.r,fl.width,fl.height);gl.uniform1f(U.t,(now-t0)/1000);gl.uniform2f(U.m,smx*SC,(innerHeight-smy)*SC);gl.uniform1f(U.v,scrollY);gl.uniform1f(U.dim,dimC);gl.uniform1f(U.s,spd);gl.drawArrays(gl.TRIANGLES,0,3)}};
+if(!gl)fl.style.background='radial-gradient(80% 60% at 70% 30%,#0b2150,#030713 70%)';
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+
+
+// ---------- kinetic letters ----------
+const fits=$$('.fit');
+fits.forEach(el=>{const t=el.textContent;el.innerHTML=[...t].map(c=>c===' '?'<span class="ch">&nbsp;</span>':`<span class="ch">${c}</span>`).join('')});
+const fit=()=>{fits.forEach(el=>{el.style.fontSize='100px';const host=el.closest('.r1')?el.closest('.hero').clientWidth-parseFloat(getComputedStyle(el.closest('.hero')).paddingLeft)*2:el.parentElement.clientWidth;
+ let target=host;if(el.dataset.fit==='p')target=innerWidth<900?host:host*.62;if(el.dataset.fit==='r')target=innerWidth<900?host*.7:host*.36;
+ const cs=el.querySelectorAll('.ch'),w=cs[cs.length-1].getBoundingClientRect().right-cs[0].getBoundingClientRect().left;el.style.fontSize=Math.max(40,100*target/w*.985)+'px'})};
+const fitAll=()=>{fit();const p=$('[data-fit=p]'),r=$('[data-fit=r]');if(p&&r)r.style.fontSize=p.style.fontSize};
+fitAll();addEventListener('resize',fitAll);if(document.fonts)document.fonts.ready.then(fitAll);
+const chs=$$('.fit .ch');
+const prox=()=>{if(!fine||reduce||paused)return;for(const c of chs){const b=c.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)continue;const d=Math.hypot(mx-(b.left+b.width/2),my-(b.top+b.height/2));const k=Math.max(0,1-d/260);
+ c.style.fontVariationSettings=`"wdth" ${100-k*20}, "wght" ${800-k*380}`}};
+addEventListener('pointermove',()=>requestAnimationFrame(prox),{passive:true});
+
+// magnetic
+if(fine&&!reduce)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+// nav scramble
+if(fine&&!reduce)$$('nav .links a').forEach(a=>{const t=a.textContent,C='ABCDEFGHIJKLMNOPQRSTUVWXYZ/<>_#';let id=0;a.addEventListener('pointerenter',()=>{let f=0;clearInterval(id);id=setInterval(()=>{a.textContent=[...t].map((c,i)=>i<f/2?c:C[Math.floor(Math.random()*C.length)]).join('');if(++f>t.length*2){clearInterval(id);a.textContent=t}},28)})});
+
+{const c=$('#cta');c.innerHTML=c.textContent.split(' ').map(w=>`<span class="wd"><span>${w}</span></span>`).join(' ')}
+// ---------- manifesto words ----------
+const mani=$('#mani');mani.innerHTML=mani.textContent.split(' ').map(w=>w.startsWith('*')?`<span class="w k">${w.slice(1)}</span>`:`<span class="w">${w}</span>`).join(' ');
+
+// ---------- pipeline ----------
+const ST=[
+ {k:'pipeline',s:'Azure DevOps · Actions',ic:'<circle class="ic" r="9"/><path class="icf" d="M-3 -5 L6 0 L-3 5Z"/>',n:'Six multi-stage Azure Pipelines and GitHub Actions. Infrastructure applies only from saved, approved plans, run by a self-hosted agent inside the VNet.'},
+ {k:'terraform',s:'plan → apply',ic:'<path class="icf" d="M-9 -12 L-1 -8 L-1 1 L-9 -3Z M1 -8 L9 -12 L9 -3 L1 1Z M1 3 L9 -1 L9 8 L1 12Z"/>',n:'Every environment as code: HUB, Non-Prod, UAT and Dev on OCI plus six Azure modules. A new environment is one module call.'},
+ {k:'network',s:'DRG · firewall · LB',ic:'<path class="ic" d="M-11 7 H10 A6 6 0 0 0 9 -5 A9 9 0 0 0 -8 -3 A5 5 0 0 0 -11 7Z"/>',n:'Private endpoints and NAT egress on Azure. A DRG and Network Firewall on OCI give one inspected exit and one ingress IP.'},
+ {k:'cluster',s:'AKS · OKE · Flux',ic:'<path class="ic" d="M0 -12 L10.4 -6 L10.4 6 L0 12 L-10.4 6 L-10.4 -6Z"/><circle class="icf" r="3.5"/>',n:'30+ namespaces reconciled by FluxCD, with drift corrected automatically. Tenants isolated with RBAC and Calico NetworkPolicy.'},
+ {k:'observe',s:'Prometheus · Grafana',ic:'<path class="ic" d="M-12 4 L-6 4 L-3 -6 L2 9 L5 0 L12 0"/>',n:'Health signals from 50+ production servers on a live SLO dashboard, plus a Prometheus and Grafana stack for Oracle 19c.'}];
+$('#flist').innerHTML=ST.map(s=>`<li><b>${s.k}</b><span>${s.n}</span></li>`).join('');
+const pipe=$('#pipe');let PL=0,pathEl,tok,prog=0,stIdx=-1;
+const drawPipe=()=>{const W=pipe.clientWidth,H=pipe.clientHeight;if(!W||!H)return;const mX=Math.min(110,W*.08);
+ const pts=ST.map((s,i)=>({x:mX+i/(ST.length-1)*(W-2*mX),y:H*(i%2?.62:.36)}));
+ let d=`M${pts[0].x} ${pts[0].y}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],cx=(a.x+b.x)/2;d+=` C${cx} ${a.y} ${cx} ${b.y} ${b.x} ${b.y}`}
+ pipe.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-label="Pipeline: ${ST.map(s=>s.k).join(', ')}">
+ <path d="${d}" fill="none" stroke="rgba(200,225,255,.14)" stroke-width="14" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="rgba(200,225,255,.35)" stroke-width="1.5" stroke-dasharray="4 8"/>
+ <path id="pl" d="${d}" fill="none" stroke="#66c7ff" stroke-width="3" stroke-linecap="round"/>
+ ${pts.map((p,i)=>`<g class="stn" data-i="${i}" transform="translate(${p.x} ${p.y})"><g class="core"><rect class="box" x="-30" y="-30" width="60" height="60" rx="16"/>${ST[i].ic}</g></g>
+  <text x="${p.x}" y="${i%2?p.y+58:p.y-58}" text-anchor="middle">${ST[i].k}</text><text x="${p.x}" y="${i%2?p.y+76:p.y-44}" text-anchor="middle" class="sub">${ST[i].s}</text>`).join('')}
+ <circle id="tok" r="9" fill="#66c7ff"/><circle id="tok2" r="22" fill="#66c7ff" opacity=".22"/></svg>`;
+ pathEl=$('#pl');tok=$('#tok');PL=pathEl.getTotalLength();pathEl.style.strokeDasharray=PL;setProg(prog,true)};
+const setProg=(p,force)=>{prog=p;if(!pathEl)return;pathEl.style.strokeDashoffset=PL*(1-p);const pt=pathEl.getPointAtLength(PL*p);tok.setAttribute('cx',pt.x);tok.setAttribute('cy',pt.y);const t2=$('#tok2');t2.setAttribute('cx',pt.x);t2.setAttribute('cy',pt.y);
+ $$('.stn').forEach((g,i)=>g.classList.toggle('hit',p>=i/(ST.length-1)-.02));
+ $('#progi').style.transform=`scaleX(${p})`;
+ const i=Math.min(ST.length-1,Math.round(p*(ST.length-1)));if(i!==stIdx||force){const old=stIdx;stIdx=i;stage(i,old)}};
+let stTl=null;
+const stage=(i,old)=>{const box=$('#stagebox'),el=box.querySelector('.disp');$('#note').innerHTML=`<small class="mono">stage ${i+1} of ${ST.length} · ${ST[i].s}</small>${ST[i].n}`;
+ if(!window.gsap||reduce||old<0){el.textContent=ST[i].k;return}
+ const dir=i>old?1:-1;if(stTl)stTl.kill();
+ stTl=gsap.timeline().to(el,{yPercent:-110*dir,duration:.22,ease:'power2.in'}).add(()=>{el.textContent=ST[i].k}).fromTo(el,{yPercent:110*dir},{yPercent:0,duration:.45,ease:'power4.out'})};
+new ResizeObserver(drawPipe).observe(pipe);
+
+// ---------- work reel ----------
+const V={
+aks:`<rect class="s dash" x="70" y="40" width="260" height="210" rx="18"/><text x="80" y="34">private vnet · no public endpoints</text>
+${[0,1,2,3,4,5,6].map(i=>{const a=i/7*6.283,x=200+Math.cos(a)*70,y=145+Math.sin(a)*60;return `<path class="s" d="M200 145 L${x} ${y}"/><path class="f pulse" style="animation-delay:${i*.3}s" d="M${x} ${y-12} l10 6 v12 l-10 6 l-10 -6 v-12z"/>`}).join('')}
+<path class="fr" d="M200 128 l15 9 v18 l-15 9 l-15 -9 v-18z"/><path class="r" d="M0 145 H70"/><circle r="4" class="fr"><animateMotion dur="1.6s" repeatCount="indefinite" path="M0 145 H200"/></circle>
+<rect class="s" x="186" y="262" width="28" height="22" rx="4"/><path class="s" d="M192 262 v-7 a8 8 0 0 1 16 0 v7"/>`,
+oci:`${['DEV','UAT','NON-PROD','HUB'].map((t,i)=>`<g class="slab" style="animation-delay:${i*.35}s"><path class="s" style="fill:rgba(200,225,255,.05)" d="M200 ${70+i*44} l120 34 l-120 34 l-120 -34z"/><text x="196" y="${108+i*44}" text-anchor="middle">${t}</text></g>`).join('')}
+<rect class="r" x="20" y="250" width="90" height="34" rx="6"/><text x="30" y="272" style="fill:#66c7ff">module "env"</text><path class="r dash" d="M110 267 C160 267 150 210 190 210"/>`,
+gitops:`<circle class="s" cx="200" cy="150" r="92"/><circle class="r dash" cx="200" cy="150" r="92"/>
+<rect class="s" x="60" y="128" width="70" height="44" rx="8" style="fill:#050b1a"/><text x="76" y="155">git</text><rect class="s" x="270" y="128" width="80" height="44" rx="8" style="fill:#050b1a"/><text x="280" y="155">cluster</text>
+<circle r="6" class="fr"><animateMotion dur="3s" repeatCount="indefinite" path="M200 58 A92 92 0 1 1 199.9 58"/></circle><text x="146" y="270">reconcile · self-heal</text>`,
+egress:`${[50,85,120,155,190,225,260].map((y,i)=>`<path class="s" d="M10 ${y} C120 ${y} 150 150 210 150"/><circle r="3" class="f"><animateMotion dur="${1.6+i*.17}s" repeatCount="indefinite" path="M10 ${y} C120 ${y} 150 150 210 150"/></circle>`).join('')}
+<rect x="210" y="118" width="64" height="64" rx="10" class="fr"/><text x="216" y="200">firewall</text><path class="r" d="M274 150 H390"/><circle r="5" class="fr"><animateMotion dur="1.1s" repeatCount="indefinite" path="M274 150 H390"/></circle><text x="300" y="140">one exit IP</text>`,
+ingress:`<path class="r" d="M10 150 H120"/><rect x="120" y="126" width="56" height="48" rx="8" class="fr"/><text x="118" y="192">LB · traefik</text>
+${[50,90,130,170,210,250].map((y,i)=>`<path class="s" d="M176 150 C240 150 250 ${y} 310 ${y}"/><rect class="f pulse" style="animation-delay:${i*.25}s" x="312" y="${y-10}" width="22" height="20" rx="4"/><circle r="3" class="fr"><animateMotion dur="${1.4+i*.12}s" repeatCount="indefinite" path="M10 150 H176 C240 150 250 ${y} 310 ${y}"/></circle>`).join('')}<text x="340" y="40">pods</text>`,
+obs:`<rect x="30" y="80" width="340" height="70" style="fill:rgba(62,224,127,.07)"/><text x="34" y="74">SLO band</text>
+<path class="r draw" d="M30 120 L90 120 L105 92 L120 140 L135 116 L180 116 L195 70 L210 160 L225 112 L280 112 L295 98 L310 128 L325 116 L370 116"/>
+${Array.from({length:50},(_,i)=>`<circle class="blink" style="animation-delay:${(i*0.37)%3.6}s" cx="${40+(i%17)*19.5}" cy="${190+Math.floor(i/17)*24}" r="5"/>`).join('')}<text x="34" y="274">50 servers · per-service health</text>`,
+desk:`${Array.from({length:12},(_,i)=>{const x=40+(i%4)*84,y=50+Math.floor(i/4)*72;return `<rect class="s" x="${x}" y="${y}" width="70" height="54" rx="6"/><path class="s" d="M${x} ${y+12} h70"/><rect class="fr pulse" style="animation-delay:${i*.2}s" x="${x+6}" y="${y+20}" width="${20+(i*7)%36}" height="6" rx="3"/>`}).join('')}<text x="40" y="280">desktop pools · custom image · policies</text>`};
+const P=[
+ {v:'aks',n:'Private AKS Platform on Azure',k:'Personal project',st:'AKS · Azure DevOps · Flux · Calico · Terraform',repo:'aks-private-platform',b:['Zero public endpoints: private API server, ACR pulled by kubelet identity, Key Vault and PostgreSQL behind private endpoints, one ingress IP.','Six Terraform modules under subscription-wide Azure Policy; seven microservices isolated with Calico.','Caught a load balancer health-probe mismatch that passed every probe while dropping 100% of real traffic.']},
+ {v:'oci',n:'Greenfield OCI platform',k:'Cubastion',st:'Terraform · OCI DevOps · OKE',b:['Wrote all the Terraform for HUB, Non-Prod, UAT and Dev, with remote state locking.','Shipped through a CI/CD pipeline, so a new environment is one module call.']},
+ {v:'gitops',n:'Multi-tenant AKS with GitOps',k:'Cubastion',st:'AKS · FluxCD v2 · RBAC',b:['Runs 30+ namespaces with pull-based Flux delivery and self-healing drift correction.','Node pool scaling, OS and cluster upgrades; crashlooping pods and Flux sync faults fixed within SLA.']},
+ {v:'egress',n:'Centralized egress on OCI',k:'Cubastion',st:'DRG · Network Firewall · SNAT',b:['Self-initiated: prod and non-prod OKE outbound traffic through one inspected exit with a predictable IP.','Validated from inside a live Siebel pod, then extended to FastConnect partners via scoped SNAT.']},
+ {v:'ingress',n:'External ingress for Siebel',k:'Cubastion',st:'OCI Flexible LB · Traefik · TLS',b:['Owned the full path from OCI load balancers to pods through Traefik ingress.','Compared path and hostname routing; kept TLS current across Dev and UAT.']},
+ {v:'obs',n:'Availability monitoring',k:'Cubastion',st:'FluxCD · Prometheus · Grafana · Oracle DB Exporter',b:['Bootstrapped Flux for the monitoring platform; 50+ servers report per-service health to an SLO dashboard.','Built a Prometheus and Grafana stack for Oracle 19c metrics.']},
+ {v:'desk',n:'OCI Secure Desktop',k:'Cubastion',st:'OCI · custom images · policies',b:['Delivered a new capability end to end: custom image, desktop pools, policies and user assignment.','Documented it so developers can serve themselves.']}];
+$('#reel').innerHTML=P.map((p,i)=>`<article class="chap"><div class="no" aria-hidden="true">${String(i+1).padStart(2,'0')}</div><div class="txt"><div class="k mono">${p.k} <i>·</i> ${String(i+1).padStart(2,'0')} of ${String(P.length).padStart(2,'0')}</div>
+ <h3>${p.n}</h3><div class="st mono">${p.st}</div><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul>${p.repo?`<a class="lnk" href="https://github.com/webVortexx/${p.repo}">View the code ↗</a>`:''}</div>
+ <div class="vis"><div class="halo"></div><div class="orbit"></div><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${V[p.v]}</svg></div></article>`).join('');
+{const SH=['Private AKS','OCI platform','GitOps','Egress','Ingress','Monitoring','Secure Desktop'];
+ $('#route').innerHTML=`<div class="wpi"><div class="rail"><span class="fill"></span></div>`+SH.map((t,i)=>`<button class="wp" data-i="${i}" style="left:${(i/(SH.length-1)*100).toFixed(3)}%"><b></b><span>${t}</span></button>`).join('')+`</div>`;}
+$$('.cred,.panel,.num,.job').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
+// ---------- tools ----------
+const tile=([n,c,d])=>`<span class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${lum(c)<.28?'#eaf3ff':c}" d="${d}"/></svg>${n}</span>`;
+const plain=n=>`<span class="tile">${n}</span>`;
+const L1=[...BRAND.slice(0,5).map(tile),plain('Azure'),plain('OCI')],L2=[...BRAND.slice(5).map(tile),plain('AWS'),plain('Calico'),plain('Key Vault')];
+$('#lane1').innerHTML=[...L1,...L1,...L1].join('');$('#lane2').innerHTML=[...L2,...L2,...L2].join('');
+const G=[['cloud · azure','AKS, ACR, Application Gateway, Key Vault, Private Endpoints, VNets and NSGs, Azure Policy, App Service'],['cloud · oci and aws','OKE, VCN and DRG, Network Firewall, Flexible LB, Bastion · EC2, VPC, S3, IAM'],['iac and delivery','Terraform, Azure DevOps, GitHub Actions, OCI DevOps, Jenkins, FluxCD v2, Helm, Kustomize'],['kubernetes','Docker, Traefik and nginx ingress, Calico NetworkPolicy, RBAC, namespace isolation'],['observability','Prometheus, Grafana, Azure Monitor, Oracle DB Exporter, SLO dashboards, ServiceNow'],['data and scripting','PostgreSQL, Oracle 19c, MongoDB, Bash, Python, Linux, Git']];
+$('#groups').innerHTML=G.map(([h,t])=>`<div><h3>${h}</h3><p>${t}</p></div>`).join('');
+let lx=0;const lanes=()=>{if(!paused){lx-=(reduce?0:.6)+Math.min(14,Math.abs(vel)*.08);const w1=$('#lane1').scrollWidth/3,w2=$('#lane2').scrollWidth/3;
+ $('#lane1').style.transform=`translate3d(${lx%w1}px,0,0)`;$('#lane2').style.transform=`translate3d(${-w2-(lx%w2)}px,0,0)`}requestAnimationFrame(lanes)};
+
+// ---------- email copy ----------
+
+
+// ---------- pause ----------
+$('#pause').addEventListener('click',e=>{paused=!paused;const b=e.currentTarget;b.setAttribute('aria-pressed',paused);b.querySelector('span').textContent=paused?'Play motion':'Pause motion';document.body.classList.toggle('paused',paused);
+ $$('.vis svg').forEach(s=>paused?s.pauseAnimations():s.unpauseAnimations());if(window.lenis)paused?lenis.stop():lenis.start()});
+
+// ---------- loop ----------
+new IntersectionObserver(e=>flVis=true).observe(fl);
+const loop=now=>{if(window.__world)return;if(!paused)render(now);requestAnimationFrame(loop)};
+if(reduce){render(t0+4000)}else requestAnimationFrame(loop);
+if(!reduce)requestAnimationFrame(lanes);
+
+// ---------- floating island hero ----------
+const heroName=$('.hname .ln>span');
+{const st=$('#top'),stg=$('#top .stage'),cam=$('#cam'),hc=$('.hcopy'),hf=$('.hfoot'),rk=$$('.rock'),hn=$('.hname');
+ let sx=0,sy=0;
+ const layout=()=>{const W=innerWidth,H=Math.max(620,innerHeight);if(W<821){hc.style.top='';hn.style.fontSize='';return}
+  const bw=W*1.06,bh=H*1.12,k=Math.max(bw/1600,bh/900),fern=-.09*H+(bh-900*k)/2+245*k;
+  hn.style.fontSize='100px';const w=hn.querySelector('.ln>span').getBoundingClientRect().width;const fs=Math.min(132,100*W*.7/w);hn.style.fontSize=fs+'px';
+  hc.style.top=Math.max(64,fern+.18*fs-hc.getBoundingClientRect().height)+'px'};
+ layout();addEventListener('resize',layout);if(document.fonts)document.fonts.ready.then(layout);
+ const run=()=>{const r=st.getBoundingClientRect(),H=st.offsetHeight,sp=Math.min(1,Math.max(0,-r.top/H));
+  document.body.classList.toggle('day',r.bottom>innerHeight*.35);
+  if(r.bottom>0){sx+=((mx/innerWidth-.5)-sx)*.04;sy+=((my/innerHeight-.5)-sy)*.04;const m=reduce||!fine?0:1;
+   cam.style.transform=`translate3d(${sx*-12*m}px,${sy*-8*m+sp*H*.32}px,0)`;
+   hc.style.transform=`translate3d(0,${sp*H*.18}px,0)`;heroName.style.setProperty('--bx',(30+sx*14*m+Math.sin(performance.now()/9000)*4*(reduce?0:1)).toFixed(2)+'%');heroName.style.setProperty('--by',(40+sy*12*m+sp*40).toFixed(2)+'%');hc.style.opacity=1-Math.min(1,sp*1.6);stg.style.opacity=1-Math.min(1,Math.max(0,(sp-.35)/.45));hf.style.opacity=1-Math.min(1,sp*2.2);
+   rk.forEach((e,i)=>{e.style.transform=`translate3d(${sx*(i?-30:-22)*m}px,${sy*(i?-18:-14)*m-sp*H*(i?.35:.2)}px,0)`})}
+  requestAnimationFrame(run)};requestAnimationFrame(run)}
+
+// ---------- motion (GSAP + Lenis) ----------
+const loader=$('#loader');
+const intro=()=>{if(!window.gsap){loader.remove();return}
+ gsap.fromTo('.hname .ln>span',{clipPath:'inset(0 0 100% 0)',y:50},{clipPath:'inset(-10% -5% -20% -5%)',y:0,duration:1.6,ease:'expo.out',clearProps:'clipPath'});
+ gsap.from('.hcopy .meta,.hfoot>*',{y:30,opacity:0,duration:1,ease:'power3.out',stagger:.1,delay:.45})};
+if(reduce||!window.gsap){loader.remove();if(window.gsap)intro()}
+else{const o={v:0};gsap.to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>{$('#ln').textContent=String(Math.round(o.v)).padStart(3,'0');loader.querySelector('.bar').style.width=o.v+'%'},
+ onComplete:()=>{gsap.to(loader,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut',onComplete:()=>loader.remove()});intro()}})}
+
+if(window.gsap&&!reduce){gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){window.lenis=new Lenis({lerp:.075,wheelMultiplier:.9});lenis.on('scroll',e=>{vel=e.velocity;ScrollTrigger.update()});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}))}
+ else addEventListener('scroll',()=>{vel=0},{passive:true});
+ // shader intensity per section
+ [['.hero',1],['.mani',.5],['#flow',.4],['#work',.62],['.nums',.75],['#exp',.45],['#tools',.55],['#contact',1]].forEach(([s,d])=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:t=>{if(t.isActive)dimT=d}}));
+ // hero letters drift apart on scroll
+ gsap.to('.hero [data-fit=p] .ch',{yPercent:i=>-30-i*12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('.hero [data-fit=r] .ch',{yPercent:i=>-60-i*10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ // manifesto light-up
+ gsap.to('.mani .w',{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'.mani p',start:'top 85%',end:'bottom 65%',scrub:true}});
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:900px)',()=>{
+  const a=ScrollTrigger.create({trigger:'#flow',start:'top top',end:'+=1700',pin:true,scrub:1,onUpdate:t=>setProg(t.progress)});
+  const reel=$('#reel'),dist=()=>reel.scrollWidth-innerWidth+parseFloat(getComputedStyle(reel.parentElement).paddingLeft)*2;
+  const tw=gsap.to(reel,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#work',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.9,invalidateOnRefresh:true}});
+  $$('.chap').forEach(p=>{gsap.from(p.querySelector('.vis'),{scale:.6,opacity:0,y:40,ease:'power2.out',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left 95%',end:'left 45%',scrub:true}});
+   gsap.from(p.querySelectorAll('.txt>*'),{x:80,opacity:0,stagger:.08,ease:'power2.out',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left 90%',end:'left 35%',scrub:true}});
+   gsap.fromTo(p.querySelector('.no'),{xPercent:60},{xPercent:-30,ease:'none',scrollTrigger:{trigger:p,containerAnimation:tw,start:'left right',end:'right left',scrub:true}})});
+  const wps=$$('#route .wp'),fill=$('#route .fill'),n=wps.length,st=tw.scrollTrigger;let lastK=-1,lastP=-1;
+  const mark=()=>{const pr=st.progress;if(pr===lastP)return;lastP=pr;fill.style.width=(pr*100)+'%';const k=Math.round(pr*(n-1));if(k!==lastK){lastK=k;wps.forEach((w,i)=>{w.classList.toggle('on',i===k);w.classList.toggle('past',i<k)})}};
+  gsap.ticker.add(mark);
+  wps.forEach((w,i)=>w.onclick=()=>{const y=st.start+(st.end-st.start)*i/(n-1);window.lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})});
+  return()=>{a.kill();tw.kill();gsap.ticker.remove(mark)}});
+ mm.add('(max-width:899px)',()=>{setProg(1)});
+ // numbers
+ $$('[data-n]').forEach(el=>{const n=+el.dataset.n,s=el.dataset.s||'',o={v:0};gsap.to(o,{v:n,ease:'none',scrollTrigger:{trigger:el,start:'top 90%',end:'top 45%',scrub:true},onUpdate:()=>el.textContent=Math.round(o.v)+s})});
+ // timeline draw
+ gsap.to('#tli',{scaleY:1,ease:'none',scrollTrigger:{trigger:'.tl',start:'top 75%',end:'bottom 60%',scrub:true}});
+ // big headings slide
+ $$('.work h2,.exp h2,.tools h2').forEach(h=>{h.innerHTML=`<span class="mask"><span>${h.innerHTML}</span></span>`;gsap.from(h.querySelector('.mask>span'),{yPercent:105,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%',toggleActions:'play none none reverse'}})});
+ gsap.to('#bar',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ const skew=gsap.quickTo('.chap .vis','skewX',{duration:.6,ease:'power3'});
+ if(window.lenis)lenis.on('scroll',e=>skew(Math.max(-7,Math.min(7,-e.velocity*.12))));
+ $$('.cred,.job,.groups>div').forEach((el,i)=>gsap.from(el,{y:40,opacity:0,duration:1,ease:'expo.out',delay:(i%4)*.06,scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none reverse'}}));
+ gsap.from('#cta .wd>span',{yPercent:110,stagger:.06,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#cta',start:'top 80%',toggleActions:'play none none reverse'}});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}else{setProg(1);$$('.mani .w').forEach(w=>w.style.opacity=1)}
+if(!pathEl)drawPipe();
+}
+</script>
+<script type="importmap">{"imports":{"three":"./lib/three/build/three.module.min.js","three/addons/":"./lib/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const cv=document.getElementById('world'),veil=document.getElementById('veil');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone=innerWidth<900;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio||1,phone?1.5:1.75));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
+
+const scene=new THREE.Scene();
+const fog=new THREE.FogExp2(0x1b4a6e,.0055);scene.fog=fog;
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.5,5000);
+
+// ---------- helpers ----------
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647,rr=(a,b)=>a+rnd()*(b-a);
+const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
+const N3=(x,y,z)=>{const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),w=zf*zf*(3-2*zf),L=(a,b,t)=>a+(b-a)*t,h=(i,j,k)=>hash(xi+i,yi+j,zi+k);
+ return L(L(L(h(0,0,0),h(1,0,0),u),L(h(0,1,0),h(1,1,0),u),v),L(L(h(0,0,1),h(1,0,1),u),L(h(0,1,1),h(1,1,1),u),v),w)};
+const fbm=(x,y,z)=>{let a=.5,s=0;for(let i=0;i<4;i++){s+=a*N3(x,y,z);x*=2.03;y*=2.03;z*=2.03;a*=.5}return s};
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const GLSLN=`float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+ float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*nz(p);p=mat2(.8,.6,-.6,.8)*p*2.03;a*=.5;}return s;}`;
+const texFrom=(w,draw)=>{const c=document.createElement('canvas');c.width=c.height=w;draw(c.getContext('2d'),w);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+const dotTex=texFrom(128,(g,w)=>{const gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.2,'rgba(170,225,255,.8)');gr.addColorStop(.5,'rgba(80,170,255,.18)');gr.addColorStop(1,'rgba(40,120,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,w)});
+const cloudTex=texFrom(256,(g,w)=>{for(let i=0;i<22;i++){const x=w*(.22+rnd()*.56),y=w*(.38+rnd()*.3),r=w*(.1+rnd()*.17);const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.34)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,w)}});
+
+// ---------- scene keys: colours change as you travel ----------
+const K=[
+ {p:0,  hor:0x5d6b7a,top:0x0b0f15,fog:0x46505b,dens:.0018,hemi:.95,sun:1.7,cloud:0xc6ced6,stars:.3},
+ {p:.42,hor:0x4e5a68,top:0x0a0d12,fog:0x3a434d,dens:.0026,hemi:.8,sun:1.2,cloud:0xb5bec8,stars:.45},
+ {p:.62,hor:0x434e5b,top:0x080b10,fog:0x323a44,dens:.0028,hemi:.65,sun:.9,cloud:0xa8b2bc,stars:.75},
+ {p:.78,hor:0x434e5b,top:0x080b10,fog:0x323a44,dens:.0028,hemi:.65,sun:.9,cloud:0xa8b2bc,stars:.85},
+ {p:1,  hor:0x56626f,top:0x090c11,fog:0x3e4752,dens:.0026,hemi:.8,sun:1.2,cloud:0xbec7cf,stars:1}];
+const KC=K.map(k=>({...k,hor:new THREE.Color(k.hor),top:new THREE.Color(k.top),fog:new THREE.Color(k.fog),cloud:new THREE.Color(k.cloud)}));
+const cur={hor:new THREE.Color(),top:new THREE.Color(),fog:new THREE.Color(),cloud:new THREE.Color(),dens:0,hemi:0,sun:0,stars:0};
+const keyAt=p=>{let i=0;while(i<KC.length-2&&p>KC[i+1].p)i++;const a=KC[i],b=KC[i+1],t=ss(a.p,b.p,p);
+ for(const k of ['hor','top','fog','cloud'])cur[k].copy(a[k]).lerp(b[k],t);for(const k of ['dens','hemi','sun','stars'])cur[k]=a[k]+(b[k]-a[k])*t};
+keyAt(0);
+
+// ---------- light ----------
+const SUN=new THREE.Vector3(.45,.55,.7).normalize(),GLOW=new THREE.Vector3(-.35,.12,-1).normalize();
+const hemi=new THREE.HemisphereLight(0xd2dbe3,0x1a1e24,1);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xeef2f6,1.5);sun.position.copy(SUN).multiplyScalar(100);scene.add(sun);
+
+// ---------- sky ----------
+const skyU={fogC:{value:cur.fog},top:{value:cur.top},hor:{value:cur.hor},sunDir:{value:GLOW},stars:{value:0},t:{value:0}};
+const sky=new THREE.Mesh(new THREE.SphereGeometry(2000,48,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+ vertexShader:'varying vec3 vP;void main(){vP=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform vec3 top,hor,sunDir,fogC;uniform float stars,t;varying vec3 vP;
+ float h(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+ void main(){float y=vP.y;vec3 c=mix(hor,top,pow(smoothstep(-.04,.62,y),.75));
+  float s=max(dot(vP,sunDir),0.);c+=hor*(pow(s,6.)*.55+pow(s,60.)*.5);
+  vec3 q=floor(vP*420.);float st=step(.9972,h(q));c+=st*stars*smoothstep(.04,.4,y)*vec3(.7,.85,1.)*(.45+.4*sin(t*1.5+h(q+1.)*40.));
+  c=mix(fogC,c,smoothstep(-.02,.16,y));gl_FragColor=vec4(c,1.);}`}));
+sky.renderOrder=-2;scene.add(sky);
+
+// ---------- ringed gas giant and moon (follow the camera, like the sky) ----------
+const planet=new THREE.Group();scene.add(planet);
+const pU={L:{value:new THREE.Vector3(-.2,.25,.95).normalize()},t:{value:0}};
+planet.add(new THREE.Mesh(new THREE.SphereGeometry(90,96,64),new THREE.ShaderMaterial({fog:false,uniforms:pU,
+ vertexShader:'varying vec3 vN,vP,vW;void main(){vP=position/90.;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+ fragmentShader:`${GLSLN}uniform vec3 L;uniform float t;varying vec3 vN,vP,vW;
+ void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vW);float lat=vP.y;
+  float w=fb(vec2(vP.x*3.+t*.004,lat*9.))*1.6;float b=sin(lat*26.+w*3.)*.5+.5;float b2=sin(lat*61.+w*5.)*.5+.5;
+  vec3 col=mix(vec3(.010,.04,.11),vec3(.05,.19,.30),b);col=mix(col,vec3(.16,.36,.48),b2*.25);
+  float d=max(dot(N,L),0.);col*=d*1.5+.015;
+  float rim=pow(1.-max(dot(N,V),0.),3.);col+=vec3(.12,.45,.95)*rim*(.15+d)*.9;
+  gl_FragColor=vec4(col,1.);}`})));
+const ring=new THREE.Mesh(new THREE.RingGeometry(118,200,160,1),new THREE.ShaderMaterial({fog:false,transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:pU,
+ vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform vec3 L;varying vec3 vP;float h(float x){return fract(sin(x*91.7)*43758.5);}
+ void main(){float r=(length(vP.xy)-118.)/82.;float b=.55+.45*sin(r*90.)*sin(r*23.+1.);b*=.6+.4*h(floor(r*60.));
+  float a=b*smoothstep(0.,.06,r)*smoothstep(1.,.85,r)*(1.-.75*smoothstep(.42,.47,r)*smoothstep(.52,.47,r));
+  gl_FragColor=vec4(vec3(.55,.72,.9)*.55,a*.55);}`}));
+ring.rotation.set(-1.25,.18,.32);planet.add(ring);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(11,48,32),new THREE.MeshStandardMaterial({color:0x8fa3b8,roughness:1,fog:false}));moon.position.set(-230,-40,60);planet.add(moon);
+const POFF=new THREE.Vector3(210,215,-1050);
+
+// ---------- floating mountains ----------
+const ROCK=new THREE.Color(0x56606c),ROCK2=new THREE.Color(0x3a4450),MOSS=new THREE.Color(0x2f7d5c),MOSS2=new THREE.Color(0x1d5c45);
+const rockMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92,flatShading:true});
+const treeMat=new THREE.MeshStandardMaterial({color:0x1d5640,roughness:1,flatShading:true});
+const vinePos=[],treeSpots=[],falls=[];
+const mountain=(x,y,z,h,r,floating)=>{const sx=rnd()*50,lean=rr(-.12,.12),lean2=rr(-.12,.12);
+ const g=new THREE.CylinderGeometry(r*.85,r,h,phone?14:20,phone?14:22,false);const p=g.attributes.position;const col=new Float32Array(p.count*3);const v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const t=(v.y+h/2)/h;const nx=v.x/r,nz=v.z/r;
+  const n=fbm(nx*1.3+sx,t*h/r*.6,nz*1.3);let rad=(1+(n-.5)*.8)*(.62+.7*fbm(sx,t*3.2,7))*(.85+.25*Math.sin(t*2.8+.3));
+  if(floating)rad*=Math.pow(Math.min(1,Math.max(0,t)*1.5),.75);
+  v.x*=rad;v.z*=rad;v.x+=(t-.5)*h*lean;v.z+=(t-.5)*h*lean2;
+  if(t>.999)v.y+=(fbm(nx*.8+sx,3,nz*.8)-.5)*r*.5;
+  v.y+=(N3(nx*1.7+sx,t*9,nz*1.7)-.5)*h*.025;
+  p.setXYZ(i,v.x,v.y,v.z);
+  const c=ROCK2.clone().lerp(ROCK,N3(sx,t*h*.12,0)).multiplyScalar(.85+.3*n);
+  c.lerp(MOSS,ss(.7,.92,t+(n-.5)*.35));if(t>.999)c.copy(MOSS2).lerp(MOSS,n);
+  col.set([c.r,c.g,c.b],i*3);
+  if(t>.92&&rnd()<.5)treeSpots.push([x+v.x,y+v.y,z+v.z,r]);
+  if(t>.7&&t<.97&&rnd()<(phone?.12:.22)){const len=h*rr(.06,.32)*(floating?1.4:1);vinePos.push(x+v.x*1.02,y+v.y,z+v.z*1.02,x+v.x*1.04+rr(-.5,.5),y+v.y-len,z+v.z*1.04+rr(-.5,.5))}}
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
+ const m=new THREE.Mesh(g,rockMat);m.position.set(x,y,z);scene.add(m);
+ if(rnd()<.3)falls.push([x+r*.8*(rnd()<.5?-1:1),y+h/2-h*.08,z+r*.5,floating?h*1.2:h*.9]);
+ return m};
+// the camera route
+const path=new THREE.CatmullRomCurve3([[0,40,60],[4,37,10],[-10,34,-60],[10,28,-140],[-6,27,-220],[0,25,-285],[3,24,-330],[-2,24,-380],[0,27,-425],[4,34,-475],[0,62,-535]].map(a=>new THREE.Vector3(...a)),false,'catmullrom',.5);
+const PTS=Array.from({length:120},(_,i)=>path.getPointAt(i/119));
+const PX=z=>{let b=PTS[0];for(const p of PTS)if(Math.abs(p.z-z)<Math.abs(b.z-z))b=p;return b};
+// hand-placed hero composition, then a scattered field
+// photographed mossy rocks, moonlit, floating in the night sky
+const TL=new THREE.TextureLoader(),floaters=[];
+const RT=['media/rock1.webp','media/rock2.webp','media/rock3.webp','media/isle-cut.webp'].map(u=>{const t=TL.load(u,tx=>{for(const f of floaters)if(f.tex===tx)f.s.scale.y=f.s.scale.x*tx.image.height/tx.image.width});t.colorSpace=THREE.SRGBColorSpace;return t});
+const rockTint=new THREE.Color();
+const wfU={t:{value:0},fogC:{value:cur.fog},dens:{value:.004}};
+const wfMat=new THREE.ShaderMaterial({uniforms:wfU,transparent:true,depthWrite:false,
+ vertexShader:'varying vec2 vU;varying float vD;void main(){vU=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}',
+ fragmentShader:`${GLSLN}uniform float t,dens;uniform vec3 fogC;varying vec2 vU;varying float vD;
+ void main(){float x=vU.x,y=1.-vU.y;float w=.5+.5*(1.-pow(abs(x*2.-1.),1.5));
+  float spread=mix(.45,1.2,y);float edge=smoothstep(.5,.5-.22*spread,abs(x-.5)/spread*.5+.25);
+  float st=fb(vec2(x*16.,y*2.5-t*1.4))*.8+fb(vec2(x*40.,y*6.-t*2.2))*.45;
+  float a=edge*(.25+st*.85)*smoothstep(0.,.1,y)*(1.-smoothstep(.35,.85,y));
+  vec3 c=mix(vec3(.55,.75,.95),vec3(.92,.97,1.),st);c=mix(c,fogC,1.-exp(-dens*dens*vD*vD));
+  gl_FragColor=vec4(c,a*.6);}`});
+const mistM=new THREE.SpriteMaterial({map:cloudTex,color:0xcfe6ff,transparent:true,depthWrite:false,opacity:.5,fog:true});
+const spreadK=Math.max(.45,Math.min(1,innerWidth/innerHeight/1.6));// narrow screens: islands sit closer to the route so they stay in view
+for(let i=0;i<(phone?26:32);i++){const z=rr(40,-700),pp=PX(z),side=i%2?-1:1,ti=rnd()<.3?3:Math.floor(rnd()*3);
+ const m=new THREE.SpriteMaterial({map:RT[ti],color:0xffffff,fog:true,transparent:true,depthWrite:false});const sp=new THREE.Sprite(m);const sc=ti===3?rr(50,95):rr(14,34);
+ sp.scale.set(sc,sc,1);sp.position.set(pp.x+side*rr(26+sc*.5,160)*spreadK,pp.y+rr(-6,40),z);scene.add(sp);
+ const f={s:sp,tex:RT[ti],y:sp.position.y,ph:rnd()*6.28,b:rr(.6,2),fx:[]};
+ if(ti===3||rnd()<.45){const n=1;for(let k=0;k<n;k++){const L=sc*rr(.8,1.3),W=sc*rr(.16,.26);
+   const pl=new THREE.Mesh(new THREE.PlaneGeometry(W,L),wfMat);const ox=sc*rr(-.18,.18)+(k?sc*.2:0),oy=-sc*.12-L/2;pl.position.set(sp.position.x+ox,sp.position.y+oy,z+.6);pl.renderOrder=1;scene.add(pl);
+   const ms=new THREE.Sprite(mistM);ms.scale.set(W*4.5,W*2.2,1);ms.position.set(sp.position.x+ox,sp.position.y+oy-L*.18,z+.8);scene.add(ms);f.fx.push([pl,oy],[ms,oy-L*.18])}}
+ floaters.push(f)}
+// trees along the rims
+{const n=Math.min(treeSpots.length,phone?500:1400);const cone=new THREE.IcosahedronGeometry(1,1);cone.translate(0,.6,0);const im=new THREE.InstancedMesh(cone,treeMat,n);const o=new THREE.Object3D();
+ for(let i=0;i<n;i++){const [x,y,z,r]=treeSpots[Math.floor(rnd()*treeSpots.length)];const s=r*rr(.05,.11);o.position.set(x,y-s*.4,z);o.scale.set(s*rr(1,1.6),s*rr(.7,1.1),s*rr(1,1.6));o.rotation.set(rr(-.15,.15),rnd()*6,rr(-.15,.15));o.updateMatrix();im.setMatrixAt(i,o.matrix)}scene.add(im)}
+// hanging vines
+{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vinePos,3));scene.add(new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x2c6a54,transparent:true,opacity:.45})))}
+// waterfalls
+const fallU={t:{value:0},px:{value:R.getPixelRatio()},tex:{value:dotTex}};
+{const pos=[],seed=[],len=[];for(const [x,y,z,L] of falls){for(let i=0;i<(phone?160:320);i++){pos.push(x+rr(-1.2,1.2),y,z+rr(-1.2,1.2));seed.push(rnd());len.push(L)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('seed',new THREE.Float32BufferAttribute(seed,1));g.setAttribute('len',new THREE.Float32BufferAttribute(len,1));
+ scene.add(new THREE.Points(g,new THREE.ShaderMaterial({uniforms:fallU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`uniform float t,px;attribute float seed,len;varying float vA;
+  void main(){float k=fract(seed*7.3+t*(.07+seed*.03));vec3 p=position;p.y-=k*k*len;p.x+=sin(seed*40.)*k*3.;p.z+=cos(seed*30.)*k*3.;
+   vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=(1.5+k*5.)*px*40./-mv.z;vA=(1.-k)*.5;}`,
+  fragmentShader:`uniform sampler2D tex;varying float vA;void main(){gl_FragColor=vec4(vec3(.75,.9,1.),texture2D(tex,gl_PointCoord).a*vA);}`})))}
+
+// ---------- sea of clouds and mist ----------
+const cloudMat=new THREE.SpriteMaterial({map:cloudTex,color:cur.cloud,transparent:true,depthWrite:false,opacity:.5,fog:true});
+const mistMat=cloudMat.clone();mistMat.opacity=.32;
+const clouds=[];
+const cloud=(x,y,z,s,m)=>{const c=new THREE.Sprite(m);c.position.set(x,y,z);c.scale.set(s,s*.42,1);scene.add(c);clouds.push(c)};
+for(let i=0;i<(phone?150:320);i++){const z=rr(120,-300);cloud(rr(-320,320),rr(-16,3),z,rr(45,120),cloudMat)}
+// billowing banks that rise around the route, so every view is wrapped in cloud
+for(let i=0;i<(phone?110:240);i++){const z=rr(120,-420),pp=PX(z),side=rnd()<.5?-1:1;cloud(pp.x+side*rr(24,260),pp.y-rr(14,34),z,rr(40,110),cloudMat)}
+for(let i=0;i<(phone?20:45);i++){const z=rr(60,-420),pp=PX(z),side=rnd()<.5?-1:1;cloud(pp.x+side*rr(60,220),pp.y-rr(6,16),z,rr(30,80),mistMat)}
+for(let i=0;i<(phone?70:150);i++)cloud(rr(-320,320),rr(14,30),rr(-470,-900),rr(50,130),cloudMat);
+for(let i=0;i<(phone?60:130);i++)cloud(rr(-320,320),rr(-14,6),rr(-300,-560),rr(45,120),cloudMat);
+for(let i=0;i<(phone?20:44);i++){const z=rr(0,-280),side=rnd()<.5?-1:1;cloud(PX(z).x+side*rr(60,160),rr(4,24),z,rr(40,80),mistMat)}
+
+// ---------- the glowing forest ----------
+const forestG=new THREE.Group();scene.add(forestG);
+const FZ=-370;
+const TH=(x,z)=>{const ax=Math.abs(x-PX(z).x);return (fbm(x*.03,0,z*.03)-.5)*6+ss(30,110,ax)*38+ss(0,30,ax)*1.5};
+const terrU={fogC:{value:cur.fog},dens:{value:.011},t:{value:0},hit:{value:new THREE.Vector3(0,-999,0)},hk:{value:0}};
+{const g=new THREE.PlaneGeometry(340,260,phone?90:170,phone?70:130);g.rotateX(-Math.PI/2);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i)+FZ;p.setY(i,TH(x,z))}g.translate(0,0,FZ);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:terrU,
+  vertexShader:'varying vec3 vW,vN;void main(){vN=normal;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+  fragmentShader:`${GLSLN}uniform vec3 fogC,hit;uniform float dens,t,hk;varying vec3 vW,vN;
+  void main(){float d=length(cameraPosition-vW);float n=fb(vW.xz*.09);float m=fb(vW.xz*.6+3.);
+   vec3 c=mix(vec3(.004,.012,.012),vec3(.01,.03,.026),m)*(.6+.6*vN.y);
+   float vein=1.-smoothstep(0.,.035,abs(n-.5));float vein2=1.-smoothstep(0.,.025,abs(fb(vW.xz*.22+9.)-.5));
+   float pulse=.55+.45*sin(t*.8-length(vW.xz-vec2(0.,${FZ}.))*.08);
+   c+=vec3(.05,.55,1.)*vein*.55*pulse+vec3(.35,.2,1.)*vein2*.25;
+   float moss=smoothstep(.62,.8,m);c+=vec3(.02,.35,.5)*moss*.18*(.6+.4*sin(t*.5+m*20.));
+   float hd=length(vW.xz-hit.xz);c+=vec3(.2,.75,1.)*hk*(exp(-hd*hd/14.)*1.2+exp(-pow(hd-2.6-sin(t*2.)*.4,2.)*3.)*.5);
+   c=mix(c,fogC,1.-exp(-dens*dens*d*d));gl_FragColor=vec4(c,1.);}`}));
+ forestG.add(m);window.__terr=m}
+// glowing plants
+const tipMat=new THREE.MeshBasicMaterial({color:0xffffff,fog:true});const stemMat=new THREE.MeshStandardMaterial({color:0x0c2a2a,roughness:.8});
+{const n=phone?380:1100;const stem=new THREE.CylinderGeometry(.04,.1,1,5);stem.translate(0,.5,0);const tip=new THREE.SphereGeometry(.16,10,8);
+ const S=new THREE.InstancedMesh(stem,stemMat,n),T=new THREE.InstancedMesh(tip,tipMat,n);const o=new THREE.Object3D(),c=new THREE.Color();
+ const pal=[0x47c8ff,0x66e0ff,0x3b8bff,0x9a7bff,0x5fffd7];
+ for(let i=0;i<n;i++){let x,z,tries=0;do{z=rr(FZ+120,FZ-110);x=PX(z).x+rr(-48,48);tries++}while(fbm(x*.05,1,z*.05)<.47&&tries<8);
+  const y=TH(x,z),h=rr(.5,3.6);o.position.set(x,y,z);o.scale.set(1,h,1);o.rotation.set(rr(-.2,.2),0,rr(-.2,.2));o.updateMatrix();S.setMatrixAt(i,o.matrix);
+  const tp=new THREE.Vector3(0,h,0).applyEuler(o.rotation).add(o.position);o.position.copy(tp);o.rotation.set(0,0,0);o.scale.setScalar(rr(.6,1.6));o.updateMatrix();T.setMatrixAt(i,o.matrix);
+  T.setColorAt(i,c.set(pal[Math.floor(rnd()*pal.length)]).multiplyScalar(rr(2,4.5)))}
+ forestG.add(S,T)}
+// giant trees
+{const bark=new THREE.MeshStandardMaterial({color:0x10202a,roughness:1,flatShading:true});
+ for(let i=0;i<(phone?8:16);i++){const z=rr(FZ+110,FZ-110),side=rnd()<.5?-1:1,x=PX(z).x+side*rr(14,46),r=rr(2.2,5.5);
+  const g=new THREE.CylinderGeometry(r*.55,r,110,12,10);const p=g.attributes.position;for(let j=0;j<p.count;j++){const vx=p.getX(j),vy=p.getY(j),vz=p.getZ(j);const k=1+(N3(vx*.5+i,vy*.05,vz*.5)-.5)*.6;p.setXYZ(j,vx*k,vy,vz*k)}g.computeVertexNormals();
+  const m=new THREE.Mesh(g,bark);m.position.set(x,TH(x,z)+52,z);m.rotation.z=rr(-.05,.05);forestG.add(m);
+  for(let k=0;k<5;k++){const a=k/5*6.28+rnd(),root=new THREE.Mesh(new THREE.ConeGeometry(r*.5,r*3.5,5),bark);root.position.set(x+Math.cos(a)*r*1.1,TH(x,z)+r*.6,z+Math.sin(a)*r*1.1);root.rotation.set(Math.sin(a)*1.1,0,-Math.cos(a)*1.1);forestG.add(root)}}}
+
+// ---------- drifting seeds of light ----------
+const spU={t:{value:0},px:{value:R.getPixelRatio()},tex:{value:dotTex},fogC:{value:cur.fog},dens:{value:.006}};
+const spores=(n,f,sz)=>{const pos=new Float32Array(n*3),sd2=new Float32Array(n);for(let i=0;i<n;i++){const [x,y,z]=f();pos.set([x,y,z],i*3);sd2[i]=rnd()}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('seed',new THREE.BufferAttribute(sd2,1));
+ scene.add(new THREE.Points(g,new THREE.ShaderMaterial({uniforms:spU,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:`uniform float t,px;attribute float seed;varying float vA,vD;
+  void main(){vec3 p=position;p.y+=sin(t*.2+seed*40.)*1.5+t*.15*seed;p.x+=sin(t*.17+seed*30.)*2.;p.z+=cos(t*.13+seed*20.)*2.;
+   vec4 mv=modelViewMatrix*vec4(p,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;gl_PointSize=(1.+seed*2.)*${sz.toFixed(1)}*px/vD;vA=.35+.65*(sin(t*(.8+seed*1.5)+seed*50.)*.5+.5);}`,
+  fragmentShader:`uniform sampler2D tex;uniform vec3 fogC;uniform float dens;varying float vA,vD;
+  void main(){float a=texture2D(tex,gl_PointCoord).a;gl_FragColor=vec4(vec3(.5,.85,1.)*1.5,a*vA*exp(-dens*dens*vD*vD*.5));}`})))};
+spores(phone?600:1600,()=>{const z=rr(60,-560),p=PX(z);return [p.x+rr(-70,70),p.y+rr(-20,40),z]},30);
+
+
+// ---------- winged creatures that glide in at the end ----------
+const flyMat=new THREE.MeshBasicMaterial({color:0x0b1d38,side:THREE.DoubleSide,fog:true});
+const glowMat=new THREE.MeshBasicMaterial({color:0x6fd8ff,fog:true,transparent:true,opacity:.9});
+const wingShape=(a,b,pts)=>{const sh=new THREE.Shape();sh.moveTo(pts[0][0],pts[0][1]);for(const q of pts.slice(1))sh.lineTo(q[0],q[1]);const g=new THREE.ShapeGeometry(sh);g.rotateX(-Math.PI/2);return g};
+// inner wing: shoulder to wrist; outer wing: wrist to a long swept tip with a scalloped trailing edge
+const INNER=wingShape(0,0,[[0,.9],[1.4,1.25],[2.9,1.1],[3.2,.6],[2.9,-.8],[2.2,-1.25],[1.5,-.95],[.8,-1.35],[0,-1.1]]);
+const OUTER=wingShape(0,0,[[0,1.1],[1.6,1.05],[3.4,.55],[5.4,-.4],[4.4,-.55],[3.6,-.9],[2.8,-.75],[1.9,-1.15],[1,-.85],[0,-.8]]);
+const BODY=new THREE.SphereGeometry(1,12,8);BODY.scale(.42,.34,2.1);
+const NECK=new THREE.ConeGeometry(.26,1.9,8);NECK.rotateX(-Math.PI/2);NECK.translate(0,.15,-2.6);
+const HEAD=new THREE.ConeGeometry(.3,1.3,6);HEAD.rotateX(-Math.PI/2);HEAD.scale(1,.7,1);HEAD.translate(0,.25,-3.9);
+const CREST=new THREE.ConeGeometry(.12,1.1,4);CREST.rotateX(Math.PI/2-.5);CREST.translate(0,.55,-3.2);
+const TAIL=new THREE.ConeGeometry(.22,5.2,6);TAIL.rotateX(Math.PI/2);TAIL.translate(0,0,4.3);
+const FIN=wingShape(0,0,[[0,6.4],[.9,7.3],[0,7.1],[-.9,7.3]]);
+const GDOT=new THREE.SphereGeometry(.09,6,4);
+const flock=[];
+const makeFlyer=()=>{const g=new THREE.Group();const body=new THREE.Group();g.add(body);
+ for(const geo of [BODY,NECK,HEAD,CREST,TAIL,FIN])body.add(new THREE.Mesh(geo,flyMat));
+ const wings=[];for(const side of [1,-1]){const sh=new THREE.Group();sh.position.set(.25*side,.1,-.6);sh.scale.x=side;
+  const inner=new THREE.Mesh(INNER,flyMat);sh.add(inner);const wr=new THREE.Group();wr.position.set(2.9,0,.1);sh.add(wr);wr.add(new THREE.Mesh(OUTER,flyMat));
+  for(let k=0;k<4;k++){const d=new THREE.Mesh(GDOT,glowMat);d.position.set(1+k*1.05,.02,.55-k*.28);wr.add(d)}
+  body.add(sh);wings.push([sh,wr])}
+ scene.add(g);return {g,body,wings}};
+const FLY=[[-14,74,-605,1.6,0],[30,78,-615,1.6,2.1],[-50,66,-640,1.45,4.2],[60,82,-665,1.3,1.3],[0,88,-700,1.15,3.3]];
+for(let i=0;i<(phone?3:FLY.length);i++){const f=makeFlyer();const [x,y,z,sc,ph]=FLY[i];f.g.scale.setScalar(sc*(phone?.85:1.4));Object.assign(f,{x,y:y+(phone?10:0),z,ph,sp:.03+i*.005});flock.push(f)}
+const fv=new THREE.Vector3(),fn=new THREE.Vector3();
+const flyAt=(f,u,o)=>{const a=u+f.ph;const k=innerWidth<innerHeight?.32:1;o.set((f.x+Math.sin(a)*70)*k,f.y+Math.sin(a*2.1)*4,f.z+Math.sin(a)*22);return o};
+const updFlock=(T,cp)=>{const vis=cp>.72;for(const f of flock){f.g.visible=vis;if(!vis)continue;const u=T*f.sp;
+  flyAt(f,u,f.g.position);flyAt(f,u+.02,fv);fn.subVectors(fv,f.g.position);
+  f.g.lookAt(f.g.position.x*2-fv.x,f.g.position.y*2-fv.y,f.g.position.z*2-fv.z);
+  const turn=Math.cos(u+f.ph)*.3;f.body.rotation.z=turn;
+  const glide=.5+.5*Math.sin(u*3.1+f.ph*2),amp=.06+.3*Math.pow(1-glide,2),w=T*(2.1+f.ph*.1)+f.ph;
+  for(const [sh,wr] of f.wings){sh.rotation.z=Math.sin(w)*amp+.06;wr.rotation.z=Math.sin(w-.9)*amp*.7-.04}}};
+
+// ---------- post ----------
+const comp=new EffectComposer(R);comp.addPass(new RenderPass(scene,cam));
+if(!phone)comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth/2,innerHeight/2),.55,.6,.82));
+comp.addPass(new OutputPass());
+const size=()=>{R.setSize(innerWidth,innerHeight,false);comp.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+
+// ---------- input ----------
+let mx=0,my=0,smx=0,smy=0;const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),hitP=new THREE.Vector3(0,-999,0);let hk=0,hasPtr=false;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;ndc.set(mx,-my);hasPtr=true},{passive:true});
+const VEIL=[['#top',0],['.mani',.45],['#flow',.42],['#work',.45],['.nums',.25],['#exp',.42],['#tools',.38],['#contact',.16]].map(([s,v])=>[document.querySelector(s),v]).filter(a=>a[0]);
+let veilC=0;
+
+// ---------- loop ----------
+let cp=0,T=0,last=performance.now();const look=new THREE.Vector3(),tmp=new THREE.Vector3(),base=new THREE.Vector3();
+const frame=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const paused=document.body.classList.contains('paused');
+ if(!paused&&!reduce)T+=dt;
+ const stE=document.getElementById('top'),off=stE?stE.offsetHeight-innerHeight:0;const max=Math.max(1,document.documentElement.scrollHeight-innerHeight-off);const p=Math.min(1,Math.max(0,(scrollY-off)/max));const covered=stE&&stE.getBoundingClientRect().bottom>=innerHeight;
+ cp+=reduce?(p-cp):(p-cp)*Math.min(1,dt*2.4);
+ smx+=(mx-smx)*Math.min(1,dt*1.5);smy+=(my-smy)*Math.min(1,dt*1.5);
+ path.getPointAt(cp,base);look.copy(path.getTangentAt(cp)).multiplyScalar(40).add(base);look.y-=6;
+ cam.position.copy(base);cam.position.x+=smx*1.2;cam.position.y+=-smy*.5+Math.sin(T*.25)*.25;
+ planet.position.copy(cam.position).add(POFF);
+ look.y+=(base.y+1-look.y)*ss(.78,.95,cp);
+ cam.lookAt(look);
+ sky.position.copy(cam.position);
+ planet.rotation.y=T*.004;moon.position.set(-230*Math.cos(T*.01),-40,60+230*Math.sin(T*.01)*.3);
+ forestG.visible=false;planet.visible=false;keyAt(cp);fog.color.copy(cur.fog);fog.density=cur.dens;hemi.intensity=cur.hemi;sun.intensity=cur.sun;cloudMat.color.copy(cur.cloud);mistMat.color.copy(cur.cloud);{const thin=1-.6*ss(.86,.98,cp);cloudMat.opacity=.5*thin;mistMat.opacity=.32*thin}
+ skyU.stars.value=cur.stars;skyU.t.value=T;pU.t.value=T;fallU.t.value=T;spU.t.value=T;spU.dens.value=cur.dens;terrU.t.value=T;terrU.dens.value=cur.dens;
+ tipMat.color.setScalar(.85+.15*Math.sin(T*1.2));
+ rockTint.copy(cur.cloud).multiplyScalar(1.15);for(const f of floaters){f.s.material.color.copy(rockTint);f.s.position.y=f.y+Math.sin(T*.3+f.ph)*f.b;for(const [o,oy] of f.fx)o.position.y=f.s.position.y+oy}wfU.t.value=T;updFlock(T,cp);wfU.dens.value=cur.dens*.8;
+ for(const c of clouds){c.position.x+=dt*(paused?0:.8);if(c.position.x>330)c.position.x-=660}
+ // light under the cursor in the forest
+ let want=0;if(false){ray.setFromCamera(ndc,cam);const h=ray.intersectObject(window.__terr,false)[0];if(h){hitP.copy(h.point);want=1}}
+ hk+=(want-hk)*Math.min(1,dt*4);terrU.hit.value.copy(hitP);terrU.hk.value=hk;
+ let vt=0,best=1e9;const mid=innerHeight/2;for(const [el,v] of VEIL){const r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>=mid){vt=v;break}const dd=Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));if(dd<best){best=dd;vt=v}}
+ veilC+=(vt-veilC)*Math.min(1,dt*3);veil.style.opacity=veilC.toFixed(3);
+ if(!covered)comp.render(dt);
+ if(!window.__world){window.__world=true;cv.classList.add('on');const f=document.getElementById('fluid');if(f)f.style.display='none'}
+ requestAnimationFrame(frame)};
+requestAnimationFrame(frame);
+</script>
