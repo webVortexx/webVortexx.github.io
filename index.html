@@ -3,6 +3,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rahul Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#030713">
 <meta property="og:title" content="Rahul Prajapati, DevOps and SRE">
 <meta property="og:description" content="Terraform, AKS, OCI, FluxCD GitOps and observability.">
 <meta name="description" content="Rahul Prajapati: DevOps and Site Reliability Engineer working on Azure, OCI, Terraform, Kubernetes and GitOps.">
@@ -560,10 +562,7 @@ if(window.gsap&&!reduce){gsap.registerPlugin(ScrollTrigger);
   $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{duration:1.6})}}))}
  else addEventListener('scroll',()=>{vel=0},{passive:true});
  // shader intensity per section
- [['.hero',1],['.mani',.5],['#flow',.4],['#work',.62],['.nums',.75],['#exp',.45],['#tools',.55],['#contact',1]].forEach(([s,d])=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:t=>{if(t.isActive)dimT=d}}));
- // hero letters drift apart on scroll
- gsap.to('.hero [data-fit=p] .ch',{yPercent:i=>-30-i*12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- gsap.to('.hero [data-fit=r] .ch',{yPercent:i=>-60-i*10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ [['#top',1],['.mani',.5],['#flow',.4],['#work',.62],['.nums',.75],['#exp',.45],['#tools',.55],['#contact',1]].forEach(([s,d])=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 45%',onToggle:t=>{if(t.isActive)dimT=d}}));
  // manifesto light-up
  gsap.to('.mani .w',{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'.mani p',start:'top 85%',end:'bottom 65%',scrub:true}});
  const mm=gsap.matchMedia();
