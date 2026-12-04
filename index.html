@@ -9,6 +9,7 @@
 <meta property="og:description" content="Terraform, AKS, OCI, FluxCD GitOps and observability.">
 <meta name="description" content="Rahul Prajapati: DevOps and Site Reliability Engineer working on Azure, OCI, Terraform, Kubernetes and GitOps.">
 <link rel="preload" href="lib/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lib/fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(lib/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:400;src:url(lib/fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:500;src:url(lib/fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:600;src:url(lib/fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:400;src:url(lib/fonts/jetbrains-mono-latin-400-normal.woff2) format('woff2')}@font-face{font-family:"JetBrains Mono";font-style:normal;font-display:swap;font-weight:600;src:url(lib/fonts/jetbrains-mono-latin-600-normal.woff2) format('woff2')}</style>
 <style>
 /* VOICE occasion: a personal showreel for a platform engineer, loud but exact
@@ -40,16 +41,17 @@ button{font:inherit;color:inherit}
 .hcopy{position:absolute;left:0;right:0;top:13vh;text-align:center}
 .hcopy .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;color:#2b4157;margin-bottom:12px}
 .hcopy .meta b{color:#0b1a2e}
-/* name: tall condensed caps, light first name + heavy surname, ink-to-sky fill with a slow light sweep */
-.hname{font-family:Archivo,"Arial Narrow",sans-serif;font-size:clamp(48px,9vw,190px);line-height:.84;letter-spacing:-.012em;text-transform:uppercase;color:#0b1a2e;margin:0;text-shadow:none}
-.hname.disp{font-variation-settings:"wdth" 74;filter:drop-shadow(0 0 34px rgba(242,246,248,.85)) drop-shadow(0 16px 24px rgba(8,28,58,.2))}
-.hname .ln{display:block;padding-bottom:.05em;white-space:nowrap}
+/* name: Unbounded wide caps in sky blue, with a deep-sky edge and a slow light sweep */
+@font-face{font-family:Unbounded;font-style:normal;font-display:swap;font-weight:800;src:url(lib/fonts/unbounded-latin-800-normal.woff2) format('woff2')}
+.hname,.hname.disp{font-family:Unbounded,Archivo,sans-serif;font-weight:800;font-size:clamp(40px,7vw,150px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;color:#3aa6f2;margin:0;text-shadow:none}
+.hname.disp{font-variation-settings:normal;filter:drop-shadow(0 0 1px rgba(8,52,120,.6)) drop-shadow(0 12px 26px rgba(10,50,110,.3))}
+.hname .ln{display:block;padding-bottom:.06em;white-space:nowrap}
 .hname .ln>span{display:inline-block;--bx:30%;--by:40%;padding:0 .02em}
-.hname .w{display:inline-block;color:transparent;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) 120% 0/300% 100% no-repeat,linear-gradient(180deg,#081629 8%,#0f3260 58%,#2a7cc4 100%);-webkit-background-clip:text;background-clip:text;animation:sheen 7s cubic-bezier(.6,0,.3,1) 2.4s infinite}
-.hname .w1{font-weight:250;margin-right:.14em}
-.hname .w2{font-weight:850;animation-delay:2.7s}
+.hname .w{display:inline-block;color:transparent;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%) 120% 0/300% 100% no-repeat,linear-gradient(180deg,#6cc4ff 0%,#3aa6f2 45%,#1878d0 100%);-webkit-background-clip:text;background-clip:text;animation:sheen 7s cubic-bezier(.6,0,.3,1) 2.4s infinite}
+.hname .w1{margin-right:.22em}
+.hname .w2{animation-delay:2.7s}
 @keyframes sheen{0%{background-position:120% 0,0 0}45%,100%{background-position:-20% 0,0 0}}
-@media(max-width:820px){.hname{font-size:clamp(48px,19vw,110px);line-height:.86}.hname .w{display:block}.hname .w1{margin-right:0;font-weight:340}.hname.disp{filter:drop-shadow(0 0 16px rgba(242,246,248,.95)) drop-shadow(0 0 36px rgba(242,246,248,.8))}}
+@media(max-width:820px){.hname,.hname.disp{font-size:clamp(34px,11.5vw,80px);line-height:1.1}.hname.disp{filter:drop-shadow(0 0 1px rgba(8,48,110,.9)) drop-shadow(0 0 12px rgba(250,252,255,.85))}.hname .w{display:block}.hname .w1{margin-right:0}}
 .rock{position:absolute;pointer-events:none;will-change:transform}.rock img{width:100%;display:block}
 .rock .bob{animation:bob 7s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(-1.2%) rotate(-1.2deg)}to{transform:translateY(1.6%) rotate(1.4deg)}}
